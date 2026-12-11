@@ -1,13 +1,14 @@
 {
   "version": "1.0.0",
   "build": 2,
-  "published_at": "2026-12-07T16:18:58Z",
+  "published_at": "2026-12-11T14:25:00Z",
   "min_macos": "14.0",
   "dmg_url": "https://github.com/Zalvik-AI/zalvik-voice/releases/download/v1.0.0/Zalvik-Voice-1.0.0-arm64.dmg",
-  "sha256": "559ddb8ae2333c63c6022389222acd588c022aaa6e15ba43d1ac9963a850b596",
-  "size_bytes": 3140756,
+  "sha256": "2069944f04e0fecd57cce6e3b27e2f81e7d21d412671819b76e17c8ca1a230e5",
+  "size_bytes": 3141948,
   "notes": [
     "Original Zalvik Voice interface and Z-Waveform brand system across dark (#0B1120/#2DD4BF) and light (#F8FAFC/#0F766E) themes.",
+    "First-class Hinglish (Code-Switched EN+HI) support across macOS Studio, Calibration, Gallery, Web PWA, ASR, NLLB-200, and REST/CLI/SDKs.",
     "Full Apple Silicon MLX OmniVoice 0.6B cloning/voice design + Apache-2.0 KittenTTS Mini 0.8 CPU synthesis.",
     "6 unified workspaces: Home, Create, Audio & Video (dubbing/stems/denoise/QC), Library, Infrastructure (REST API & remote workers), and Settings.",
     "Document-to-Audio importer for .txt, .md, .docx, .epub, and .pdf + Reference Clone Quality Scorer.",

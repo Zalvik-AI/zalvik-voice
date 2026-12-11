@@ -365,6 +365,7 @@ export default function WebWorkstationClient() {
                 >
                   <option value="en">English</option>
                   <option value="hi">Hindi</option>
+                  <option value="hinglish">Hinglish (Code-Switched)</option>
                   <option value="es">Spanish</option>
                   <option value="fr">French</option>
                   <option value="de">German</option>

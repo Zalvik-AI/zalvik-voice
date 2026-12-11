@@ -20,6 +20,7 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from audio_fx import apply_studio_fx, export_audio_file, inspect_audio_qc
+from hinglish_ssml import parse_ssml_to_engine_text, resolve_synthesis_language
 from model_discovery import detect_compute_devices, discover_all
 from tts_kitten import KittenTTSEngine
 from tts_mlx import OmniVoiceMLXEngine
@@ -72,23 +73,27 @@ def create_worker_app(required_token: str = "") -> FastAPI:
             raise HTTPException(status_code=400, detail="Input text is empty.")
         state["active_jobs"] += 1
         try:
+            parsed = parse_ssml_to_engine_text(req.input)
+            clean_text = parsed["text"] or req.input
+            eff_lang = resolve_synthesis_language(req.language, parsed)
+            eff_speed = max(0.65, min(1.5, float(req.speed) * float(parsed.get("speed_multiplier", 1.0))))
             with tempfile.TemporaryDirectory() as td:
                 wav_path = str(Path(td) / "remote.wav")
                 with lock:
                     if req.voice.startswith("kitten:") or req.model == "kitten-tts-mini":
                         v_name = req.voice.split(":", 1)[1] if ":" in req.voice else req.voice
-                        kitten.synthesize(text=req.input, output_wav_path=wav_path, voice=v_name, speed=req.speed)
+                        kitten.synthesize(text=clean_text, output_wav_path=wav_path, voice=v_name, speed=eff_speed)
                     else:
                         if omni is None:
                             omni = OmniVoiceMLXEngine(precision="bfloat16")
                         inst = req.instruct or "male, middle-aged, low pitch"
                         omni.synthesize(
-                            text=req.input,
+                            text=clean_text,
                             output_wav_path=wav_path,
-                            language=req.language,
+                            language=eff_lang,
                             instruct=inst,
                             num_steps=req.num_steps,
-                            speed=req.speed,
+                            speed=eff_speed,
                         )
                 if req.fx_preset and req.fx_preset not in ("raw", "studio_clean"):
                     apply_studio_fx(wav_path, wav_path, preset=req.fx_preset)

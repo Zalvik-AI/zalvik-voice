@@ -11,6 +11,7 @@ from model_discovery import discover_translation_models
 NLLB_LANG_CODES = {
     "English": "eng_Latn",
     "Hindi": "hin_Deva",
+    "Hinglish": "hin_Deva",
     "Spanish": "spa_Latn",
     "French": "fra_Latn",
     "German": "deu_Latn",
@@ -23,6 +24,7 @@ NLLB_LANG_CODES = {
     "Russian": "rus_Cyrl",
     "en": "eng_Latn",
     "hi": "hin_Deva",
+    "hinglish": "hin_Deva",
     "es": "spa_Latn",
     "fr": "fra_Latn",
     "de": "deu_Latn",

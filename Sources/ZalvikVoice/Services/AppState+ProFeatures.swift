@@ -167,6 +167,18 @@ extension AppState {
             tags: ["OmniVoice", "Hindi", "Natural"]
         ),
         GalleryVoice(
+            id: "design-hinglish-creator",
+            name: "Ria · Hinglish Code-Switch",
+            category: "Multilingual",
+            language: "Hinglish",
+            engine: .omnivoiceDesign,
+            kittenVoice: nil,
+            instruct: "female, young adult, moderate pitch, indian accent",
+            sampleLine: "Hello dosto! Aaj hum local AI voice studio testing कर रहे हैं — zero cloud, full privacy on Apple Silicon.",
+            commercialSafe: false,
+            tags: ["OmniVoice", "Hinglish", "Code-Switched"]
+        ),
+        GalleryVoice(
             id: "design-hindi-narrator",
             name: "Ananya · Poetic Hindi Host",
             category: "Multilingual",

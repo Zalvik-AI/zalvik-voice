@@ -1,6 +1,6 @@
-# Open-Source Launch Kit (Prepared Locally — Do Not Publish Without Owner Approval)
+# Open-Source Launch Kit
 
-This document prepares verified, factual messaging for when the project owner decides to publish the GitHub repository or announce Zalvik Voice v1.0.0. All figures reflect measured host results on `2026-12-07`.
+This document records verified, factual messaging for the Zalvik Voice v1.0.0 public open-source release. All figures reflect measured host results on Apple M5 16 GB.
 
 ---
 
@@ -14,7 +14,7 @@ This document prepares verified, factual messaging for when the project owner de
   - Parakeet TDT v3 (`Sherpa-ONNX INT8`): `1.25x` realtime transcription
   - `FFmpeg afftdn` noise removal (`0.349s`) & SciPy STFT vocal stem separation (`1.293s`)
 - **Verified macOS `arm64` DMG SHA-256**:
-  `559ddb8ae2333c63c6022389222acd588c022aaa6e15ba43d1ac9963a850b596`
+  `2069944f04e0fecd57cce6e3b27e2f81e7d21d412671819b76e17c8ca1a230e5`
 
 ## Honest Scope Notice for Public Notes
 

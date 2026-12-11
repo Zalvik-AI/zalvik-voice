@@ -39,7 +39,7 @@ from audio_fx import (
 )
 from chunker import parse_multispeaker_script
 from document_importer import extract_chapters_from_document
-from hinglish_ssml import parse_ssml_to_engine_text
+from hinglish_ssml import parse_ssml_to_engine_text, resolve_synthesis_language
 from http_server import LocalHttpServer
 from model_adapters import AdapterRegistry
 from model_discovery import (
@@ -630,9 +630,7 @@ class WorkerServer:
         try:
             parsed = parse_ssml_to_engine_text(str(params["text"]))
             clean_text = parsed["text"] or str(params["text"])
-            lang_param = str(params.get("language", "None"))
-            if lang_param == "None" and parsed.get("detected") == "hi":
-                lang_param = "hi"
+            lang_param = resolve_synthesis_language(str(params.get("language", "None")), parsed)
             eff_speed = max(0.65, min(1.5, float(params.get("speed", 1.0)) * float(parsed.get("speed_multiplier", 1.0))))
             engine_id = params.get("engine_id", "omnivoice-mlx")
             with self.synth_api_lock:
@@ -723,9 +721,11 @@ class WorkerServer:
                         "chunk": idx + 1,
                         "total_chunks": total,
                     })
+                    turn_parsed = parse_ssml_to_engine_text(line_text)
+                    turn_lang = resolve_synthesis_language(str(cfg.get("language", params.get("language", "None"))), turn_parsed)
                     arr, _ = self.engine.synthesize_array(
-                        text=line_text,
-                        language=cfg.get("language", params.get("language", "None")),
+                        text=turn_parsed["text"] or line_text,
+                        language=turn_lang,
                         instruct=cfg.get("instruct", "male, middle-aged, low pitch"),
                         prompt_path=cfg.get("prompt_path"),
                         ref_text=cfg.get("ref_text"),

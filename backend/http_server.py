@@ -28,7 +28,7 @@ from audio_fx import (
     separate_vocals_and_accompaniment,
 )
 from document_importer import extract_chapters_from_document
-from hinglish_ssml import parse_ssml_to_engine_text
+from hinglish_ssml import parse_ssml_to_engine_text, resolve_synthesis_language
 from model_adapters import AdapterRegistry
 from model_discovery import detect_compute_devices, discover_all, run_diagnostics
 from tts_kitten import KITTEN_VOICES
@@ -130,6 +130,7 @@ _COMPANION_HTML = """<!doctype html>
         <select id="lang">
           <option value="en">English</option>
           <option value="hi">Hindi</option>
+          <option value="hinglish">Hinglish (Code-Switched)</option>
           <option value="es">Spanish</option>
           <option value="fr">French</option>
           <option value="de">German</option>
@@ -480,9 +481,7 @@ class LocalHttpServer:
                 raise HTTPException(status_code=400, detail="Input text is empty.")
             parsed = parse_ssml_to_engine_text(req.input)
             clean_text = parsed["text"] or req.input
-            lang_param = req.language
-            if lang_param == "None" and parsed.get("detected") == "hi":
-                lang_param = "hi"
+            lang_param = resolve_synthesis_language(req.language, parsed)
             eff_speed = max(0.65, min(1.5, float(req.speed) * float(parsed.get("speed_multiplier", 1.0))))
             with tempfile.TemporaryDirectory() as td:
                 wav_path = str(Path(td) / "out.wav")

@@ -170,7 +170,7 @@ def transcribe_reference(
         try:
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=True) as tmp:
                 sf.write(tmp.name, work_fw_audio, 16000)
-                lang_arg = None if not language or language.lower() in ("auto", "none") else language
+                lang_arg = None if not language or language.lower() in ("auto", "none", "hinglish", "auto-detect") else language
                 segments, info = fw.transcribe(tmp.name, language=lang_arg, vad_filter=True)
                 seg_list = list(segments)
                 detected_lang = getattr(info, "language", detected_lang) or detected_lang

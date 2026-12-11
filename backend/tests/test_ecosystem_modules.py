@@ -22,7 +22,7 @@ for p in (str(BACKEND_DIR), str(SDK_PY_DIR)):
 
 from audio_fx import score_reference_quality
 from document_importer import extract_chapters_from_document
-from hinglish_ssml import detect_script_mix, parse_ssml_to_engine_text
+from hinglish_ssml import detect_script_mix, parse_ssml_to_engine_text, resolve_synthesis_language
 from http_server import LocalHttpServer
 from model_adapters import AdapterRegistry, check_safe_model_files
 from tts_kitten import KittenTTSEngine
@@ -103,6 +103,9 @@ class TestEcosystemModules(unittest.TestCase):
 
         roman_hinglish = detect_script_mix("Arre bhai yeh kya hai, bahut acha kaam karo!")
         self.assertEqual(roman_hinglish["detected"], "hinglish")
+        self.assertEqual(resolve_synthesis_language("hinglish", roman_hinglish), "hi")
+        self.assertEqual(resolve_synthesis_language("hinglish", hinglish_det), "None")
+        self.assertEqual(resolve_synthesis_language("English", en_det), "English")
 
         ssml = (
             '<speak><prosody rate="fast">Namaste dost!</prosody>'

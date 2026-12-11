@@ -1087,7 +1087,7 @@ final class AppState: ObservableObject {
     }
 
     static let supportedLanguages: [String] = [
-        "Auto-Detect", "English", "Hindi", "Spanish", "French", "German",
+        "Auto-Detect", "English", "Hindi", "Hinglish", "Spanish", "French", "German",
         "Japanese", "Chinese", "Korean", "Portuguese", "Italian", "Arabic", "Russian",
     ]
 
@@ -1098,6 +1098,7 @@ final class AppState: ObservableObject {
         case "Auto-Detect": return "None"
         case "English": return "en"
         case "Hindi": return "hi"
+        case "Hinglish": return "hinglish"
         case "Spanish": return "es"
         case "French": return "fr"
         case "German": return "de"

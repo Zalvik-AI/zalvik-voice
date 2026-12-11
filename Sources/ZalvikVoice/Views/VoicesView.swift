@@ -41,6 +41,7 @@ struct VoicesView: View {
         ("Studio Intro (EN · ~9s)", "English", "Hello, this is my private voice inside Zalvik Voice. I am speaking clearly at a natural pace so every tone, breath, and cadence is captured locally."),
         ("Narration Sample (EN · ~9s)", "English", "Across shifting horizons, precision and clarity turn complex technical ideas into engaging stories that connect with listeners around the world."),
         ("Hindi Calibration (HI · ~8s)", "Hindi", "नमस्ते, यह मेरी अपनी लोकल वॉइस रिकॉर्डिंग है। इसे पूरी तरह से मेरे कंप्यूटर पर सुरक्षित रखा जा रहा है।"),
+        ("Hinglish Calibration (EN+HI · ~8s)", "Hinglish", "Hello dosto, yeh mera local Zalvik Voice clone test hai — जहां English aur Hindi दोनों एक साथ natural sound करते हैं."),
     ]
 
     private var filteredProfiles: [VoiceProfile] {

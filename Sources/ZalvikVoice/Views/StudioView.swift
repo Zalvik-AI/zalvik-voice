@@ -70,6 +70,7 @@ struct StudioView: View {
         ("Calm Story", "female, middle-aged, moderate pitch", 0.92),
         ("Trailer", "male, elderly, very low pitch, american accent", 0.90),
         ("Hindi Natural", "male, young adult, moderate pitch, indian accent", 1.0),
+        ("Hinglish Creator", "female, young adult, moderate pitch, indian accent", 1.0),
         ("Soft Whisper", "female, young adult, low pitch, whisper", 0.94),
     ]
 
@@ -198,7 +199,11 @@ struct StudioView: View {
                                 app.engineChoice = .omnivoiceDesign
                                 app.applyDesignInstruct(p.instruct)
                                 app.speed = p.speed
-                                if p.label.contains("Hindi") { app.selectedLanguage = "Hindi" }
+                                if p.label.contains("Hinglish") {
+                                    app.selectedLanguage = "Hinglish"
+                                } else if p.label.contains("Hindi") {
+                                    app.selectedLanguage = "Hindi"
+                                }
                             }
                             .buttonStyle(.bordered)
                             .controlSize(.mini)

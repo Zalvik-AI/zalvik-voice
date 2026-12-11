@@ -154,3 +154,15 @@ def parse_ssml_to_engine_text(raw: str) -> dict[str, Any]:
     meta["speed_multiplier"] = rate_multiplier
     meta["ssml_parsed"] = "<speak" in stripped or "<break" in stripped or "<prosody" in stripped or "<say-as" in stripped
     return meta
+
+
+def resolve_synthesis_language(requested_lang: str, parsed_meta: dict[str, Any]) -> str:
+    """Resolve explicit/auto/'hinglish' language selectors for OmniVoice code-switched tokenization."""
+    clean = (requested_lang or "").strip()
+    lower = clean.lower()
+    if lower in ("", "none", "auto", "auto-detect", "hinglish", "hi-en", "en-hi"):
+        detected = parsed_meta.get("detected")
+        if lower in ("hinglish", "hi-en", "en-hi") or detected in ("hi", "hinglish"):
+            return str(parsed_meta.get("recommended_engine_language", "None"))
+        return "None"
+    return clean
