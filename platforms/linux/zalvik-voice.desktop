@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Zalvik Voice
+GenericName=AI Voice & Audio Workstation
+Comment=Local-first AI speech synthesis, voice cloning, transcription, and dubbing
+Exec=zalvik-voice
+Icon=zalvik-voice
+Terminal=false
+Categories=AudioVideo;Audio;AudioVideoEditing;
+Keywords=tts;voice;cloning;whisper;audio;studio;dubbing;
+StartupNotify=true

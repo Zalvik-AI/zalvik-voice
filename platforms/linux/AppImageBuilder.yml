@@ -1,0 +1,28 @@
+version: 1
+AppDir:
+  path: ./AppDir
+  app_info:
+    id: com.zalvik.voice
+    name: Zalvik Voice
+    icon: zalvik-voice
+    version: 1.0.0
+    exec: usr/bin/python3
+    exec_args: $APPDIR/opt/zalvik-voice/scripts/desktop_companion.py $@
+  apt:
+    arch: amd64
+    sources:
+      - sourceline: 'deb http://archive.ubuntu.com/ubuntu/ jammy main universe'
+    include:
+      - python3
+      - ffmpeg
+      - libportaudio2
+  files:
+    include:
+      - backend/*.py
+      - scripts/desktop_companion.py
+      - assets/branding/**
+      - LICENSE
+      - NOTICE
+AppImage:
+  arch: x86_64
+  update-information: None

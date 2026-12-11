@@ -1,0 +1,55 @@
+name: Release Checksums & Verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-release-readiness:
+    runs-on: macos-15
+    steps:
+      - name: Validate release tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+
+      - name: Verify bundle architecture and manifest version
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          test "$(uname -m)" = arm64
+          python3 -c 'import json, os; assert "v" + json.load(open("web/public/releases.json"))["version"] == os.environ["RELEASE_TAG"]'
+
+      - name: Build Apple Silicon bundle & APFS DMG
+        run: |
+          bash ./scripts/build_app.sh
+          bash ./scripts/package_dmg.sh
+          codesign --verify --deep --strict "dist/Zalvik Voice.app"
+          dmg=(dist/Zalvik-Voice-*-arm64.dmg)
+          test "${#dmg[@]}" -eq 1
+          test -f "${dmg[0]}"
+          hdiutil verify "${dmg[0]}"
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "dist/Zalvik Voice.app/Contents/Info.plist")
+          test "Zalvik-Voice-$version-arm64.dmg" = "${dmg[0]##*/}"
+          (cd dist && shasum -a 256 Zalvik-Voice-*-arm64.dmg > SHA256SUMS.txt)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64-release
+          path: |
+            dist/Zalvik-Voice-*.dmg
+            dist/SHA256SUMS.txt
+            SBOM.json

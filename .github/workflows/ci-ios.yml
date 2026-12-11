@@ -1,0 +1,25 @@
+name: iOS & iPadOS CI
+
+on:
+  push:
+    paths: ["platforms/ios/**", "assets/branding/ios/**"]
+  pull_request:
+    paths: ["platforms/ios/**"]
+
+jobs:
+  build-ios-simulator:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode Project & Sync Icons
+        run: python3 scripts/create_ios_xcodeproj.py
+      - name: Build iOS Simulator (arm64)
+        run: |
+          xcodebuild \
+            -project platforms/ios/ZalvikVoiceiOS/ZalvikVoiceiOS.xcodeproj \
+            -scheme ZalvikVoiceiOS \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build

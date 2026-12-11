@@ -1,0 +1,163 @@
+{
+  "hardware": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "python_version": "3.11.16",
+    "python_executable": "<local-home>/Library/Application Support/VoiceStudio/runtime/project/.venv/bin/python",
+    "cpu_cores": 10,
+    "system_ram_gb": 16.0,
+    "mlx_available": true,
+    "mps_available": true,
+    "cuda_available": false,
+    "rocm_available": false,
+    "gpu_mem_mb": 0.0,
+    "active_device": "Apple Silicon MLX Metal (arm64)"
+  },
+  "chip_brand": "Apple M5",
+  "discovery": {
+    "hf_hub_dir": "<local-home>/.cache/huggingface/hub",
+    "tts": {
+      "id": "omnivoice-mlx",
+      "repo_id": "k2-fsa/OmniVoice",
+      "name": "OmniVoice 0.6B (Voice Cloning & 646 Languages)",
+      "role": "tts",
+      "engine": "mlx-bfloat16",
+      "snapshot_path": "<local-home>/.cache/huggingface/hub/models--k2-fsa--OmniVoice/snapshots/3fc979d1cd72492cd679c5ac2611e0d7ac047ba1",
+      "extra_path": "<local-home>/.cache/huggingface/hub/models--k2-fsa--OmniVoice/snapshots/c5fdb5ccb189668d56333f77ba2629f4cd7535f4/audio_tokenizer",
+      "size_mb": 3116.1,
+      "expected_size_mb": 3116.0,
+      "ready": true,
+      "commercial_ok": false,
+      "license": "Code: Apache-2.0 / MIT; Weights: CC-BY-NC; Tokenizer: Boson Higgs Audio 2 Community License",
+      "notes": "Zero-shot voice cloning, voice design, non-verbal tags; Metal GPU MLX bfloat16."
+    },
+    "tts_models": [
+      {
+        "id": "omnivoice-mlx",
+        "repo_id": "k2-fsa/OmniVoice",
+        "name": "OmniVoice 0.6B (Voice Cloning & 646 Languages)",
+        "role": "tts",
+        "engine": "mlx-bfloat16",
+        "snapshot_path": "<local-home>/.cache/huggingface/hub/models--k2-fsa--OmniVoice/snapshots/3fc979d1cd72492cd679c5ac2611e0d7ac047ba1",
+        "extra_path": "<local-home>/.cache/huggingface/hub/models--k2-fsa--OmniVoice/snapshots/c5fdb5ccb189668d56333f77ba2629f4cd7535f4/audio_tokenizer",
+        "size_mb": 3116.1,
+        "expected_size_mb": 3116.0,
+        "ready": true,
+        "commercial_ok": false,
+        "license": "Code: Apache-2.0 / MIT; Weights: CC-BY-NC; Tokenizer: Boson Higgs Audio 2 Community License",
+        "notes": "Zero-shot voice cloning, voice design, non-verbal tags; Metal GPU MLX bfloat16."
+      },
+      {
+        "id": "kitten-tts-mini",
+        "repo_id": "KittenML/kitten-tts-mini-0.8",
+        "name": "KittenTTS Mini 0.8 (Fast Commercial-Safe)",
+        "role": "tts",
+        "engine": "onnx",
+        "snapshot_path": "<local-home>/.cache/huggingface/hub/models--KittenML--kitten-tts-mini-0.8/snapshots/c02725660cea441db4c383af69f1f26f5cd00947",
+        "extra_path": null,
+        "size_mb": 77.8,
+        "expected_size_mb": 78.0,
+        "ready": true,
+        "commercial_ok": true,
+        "license": "Apache-2.0",
+        "notes": "78 MB lightweight ONNX engine with 8 preset voices (Bella, Jasper, Luna, Bruno, Rosie, Hugo, Kiki, Leo)."
+      }
+    ],
+    "asr_models": [
+      {
+        "id": "sherpa-parakeet-v3",
+        "repo_id": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+        "name": "Parakeet TDT 0.6B v3 (Fast & Punctuated)",
+        "role": "asr",
+        "engine": "sherpa-onnx",
+        "snapshot_path": "<local-home>/.cache/huggingface/hub/models--csukuangfj--sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/snapshots/2bda32ec70b097a55adaa07d9a7173915b43cc78",
+        "extra_path": null,
+        "size_mb": 640.1,
+        "expected_size_mb": 640.0,
+        "ready": true,
+        "commercial_ok": true,
+        "license": "CC-BY-4.0 / Apache-2.0",
+        "notes": "~1s transcription with automatic punctuation & capitalization across 25 languages."
+      },
+      {
+        "id": "sherpa-whisper-tiny",
+        "repo_id": "csukuangfj/sherpa-onnx-whisper-tiny",
+        "name": "Whisper Tiny (Ultra-Light)",
+        "role": "asr",
+        "engine": "sherpa-onnx",
+        "snapshot_path": "<local-home>/.cache/huggingface/hub/models--csukuangfj--sherpa-onnx-whisper-tiny/snapshots/65176e2deb88badc814a94058666cadccc29b61c",
+        "extra_path": null,
+        "size_mb": 244.7,
+        "expected_size_mb": 245.0,
+        "ready": true,
+        "commercial_ok": true,
+        "license": "MIT / Apache-2.0",
+        "notes": "~0.3s transcription, minimal RAM footprint."
+      },
+      {
+        "id": "faster-whisper-large-v3",
+        "repo_id": "Systran/faster-whisper-large-v3",
+        "name": "Faster-Whisper Large-v3 (Max Accuracy, 99 Langs)",
+        "role": "asr",
+        "engine": "faster-whisper",
+        "snapshot_path": "<local-home>/.cache/huggingface/hub/models--Systran--faster-whisper-large-v3/snapshots/edaa852ec7e145841d8ffdb056a99866b5f0a478",
+        "extra_path": null,
+        "size_mb": 2947.7,
+        "expected_size_mb": 2948.0,
+        "ready": true,
+        "commercial_ok": true,
+        "license": "MIT",
+        "notes": "Highest accuracy with SRT/VTT word timestamps; isolated subprocess auto-reclaims ~3.2 GB RAM."
+      }
+    ],
+    "translation_models": [
+      {
+        "id": "nllb-200-600m",
+        "repo_id": "facebook/nllb-200-distilled-600M",
+        "name": "NLLB-200 Distilled 600M (200-Lang Translation)",
+        "role": "translation",
+        "engine": "transformers",
+        "snapshot_path": "<local-home>/.cache/huggingface/hub/models--facebook--nllb-200-distilled-600M/snapshots/f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+        "extra_path": null,
+        "size_mb": 2367.6,
+        "expected_size_mb": 2300.0,
+        "ready": true,
+        "commercial_ok": false,
+        "license": "CC-BY-NC-4.0",
+        "notes": "Fully offline 200-language text translation for dubbing & multilingual voice-overs."
+      }
+    ],
+    "ffmpeg_path": "/opt/homebrew/bin/ffmpeg"
+  },
+  "benchmarks": {
+    "kitten_tts_mini": {
+      "cold_load_s": 4.032,
+      "synthesis_s": 6.246,
+      "audio_duration_s": 7.98,
+      "speed_x_realtime": 1.28,
+      "rss_after_mb": 541.4
+    },
+    "omnivoice_mlx_bf16": {
+      "cold_load_s": 12.958,
+      "clone_encode_s": 1.398,
+      "synthesis_16step_s": 3.958,
+      "audio_duration_s": 7.96,
+      "speed_x_realtime": 2.01,
+      "rss_after_mb": 287.8,
+      "peak_rss_mb": 1277.0,
+      "mlx_active_mb": 1869.0,
+      "mlx_peak_mb": 3747.7
+    },
+    "sherpa_parakeet_v3": {
+      "elapsed_s": 6.376,
+      "audio_duration_s": 7.96,
+      "speed_x_realtime": 1.25,
+      "transcript_preview": "Zalvic Voice runs neural speech synthesis, voice cloning, stem separation, and transcription locally on Apple Silicon."
+    },
+    "audio_dsp": {
+      "denoise_afftdn_s": 0.349,
+      "stft_stem_separation_s": 1.293,
+      "clip_duration_s": 7.96
+    }
+  }
+}

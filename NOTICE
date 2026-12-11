@@ -1,0 +1,29 @@
+Zalvik Voice
+Copyright (C) 2026 Zalvik
+
+This application source repository (SwiftUI macOS/iOS apps, Android Kotlin app,
+Next.js PWA web interface, Docker & deployment packaging, and Python backend
+orchestration code written for Zalvik Voice) is licensed under the GNU Affero
+General Public License v3.0 (AGPL-3.0). See LICENSE for the complete text.
+
+This repository does NOT bundle third-party model weights and contains original
+clean-room source code and branding distinct from any other open-source project.
+
+Third-Party Runtime Dependencies & Local Model Attributions (downloaded by user):
+1. mlx & mlx-audio (MIT License) — Apple Silicon Metal inference runtime.
+2. KittenML/kitten-tts-mini-0.8 (Apache-2.0 License) — Lightweight ONNX TTS model.
+3. Systran/faster-whisper-large-v3 (MIT License) — Local CTranslate2 Whisper ASR.
+4. csukuangfj/sherpa-onnx-whisper-tiny (Apache-2.0 / MIT) — Offline ONNX Whisper ASR.
+5. csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8 (CC-BY-4.0 / Apache-2.0) —
+   Fast offline NeMo Parakeet INT8 ASR.
+6. k2-fsa/OmniVoice — Library code licensed under Apache-2.0; pre-trained weights
+   subject to upstream CC-BY-NC non-commercial research terms where applicable.
+7. Boson Higgs Audio 2 Tokenizer (eustlb/higgs-audio-v2-tokenizer):
+   "Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc.,
+   All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License,
+   Copyright Meta Platforms, Inc., All Rights Reserved."
+8. facebook/nllb-200-distilled-600M (CC-BY-NC-4.0) — Optional offline NMT translation.
+9. FFmpeg — Invoked via external subprocess CLI according to system installation
+   (LGPL-2.1+ / GPL depending on user's FFmpeg build).
+10. FastAPI, Uvicorn, Pydantic, SciPy, NumPy, Next.js — Permissive open-source
+    frameworks (MIT / BSD-3-Clause).

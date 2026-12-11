@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" fill="none">
+  <rect width="1280" height="360" fill="#0B1120"/>
+  <rect x="24" y="24" width="1232" height="312" rx="22" fill="#162033" stroke="#334155" stroke-width="2"/>
+  <path d="M740 245H855L878 168L906 278L934 128L964 256L994 192L1022 232H1186" stroke="#1E293B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M740 245H855L878 168L906 278L934 128L964 256L994 192L1022 232H1186" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(88, 76) scale(0.41)">
+    <rect x="32" y="32" width="448" height="448" rx="102" fill="#0B1120" stroke="#334155" stroke-width="6"/>
+    <rect x="50" y="50" width="412" height="412" rx="84" fill="#1E293B"/>
+    <path d="M136 146H376L144 366H376" stroke="#2DD4BF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="#1E293B" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="#60A5FA" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="342" y="160" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.8">Zalvik Voice</text>
+  <text x="344" y="212" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="500">Private local AI speech synthesis, voice cloning, ASR &amp; dubbing</text>
+  <rect x="344" y="244" width="166" height="36" rx="18" fill="#1E293B" stroke="#2DD4BF" stroke-width="1.5"/>
+  <text x="370" y="268" fill="#2DD4BF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600">AGPL-3.0 OSS</text>
+  <rect x="524" y="244" width="212" height="36" rx="18" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+  <text x="546" y="268" fill="#60A5FA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600">MLX · CUDA · CPU</text>
+</svg>

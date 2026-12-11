@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" fill="none">
+  <rect width="960" height="220" rx="24" fill="#0B1120"/>
+  <g transform="translate(36, 26) scale(0.328)">
+    <rect x="32" y="32" width="448" height="448" rx="102" fill="#0B1120" stroke="#334155" stroke-width="6"/>
+    <rect x="50" y="50" width="412" height="412" rx="84" fill="#162033"/>
+    <path d="M136 146H376L144 366H376" stroke="#2DD4BF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="#162033" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="#60A5FA" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="232" y="106" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.5">Zalvik Voice</text>
+  <text x="234" y="152" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="500">Local-First AI Audio &amp; Voice Workstation · AGPL-3.0</text>
+</svg>

@@ -1,0 +1,28 @@
+name: Linux Packaging & Backend Tests CI
+
+on:
+  push:
+    paths: ["platforms/linux/**", "backend/**", "scripts/desktop_companion.py"]
+  pull_request:
+    paths: ["platforms/linux/**", "backend/**"]
+
+jobs:
+  linux-deb-and-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install system media tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libsndfile1 dpkg-dev
+      - name: Syntax & Audio FX static checks
+        run: |
+          pip install fastapi uvicorn python-multipart numpy scipy pydantic pillow
+          python3 -m py_compile backend/*.py scripts/*.py
+      - name: Build Debian package
+        run: bash platforms/linux/build_deb.sh amd64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zalvik-voice-linux-deb
+          path: dist/*.deb

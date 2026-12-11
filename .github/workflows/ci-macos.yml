@@ -1,0 +1,36 @@
+name: macOS Studio CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "web/**"
+      - "**.md"
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "web/**"
+      - "**.md"
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Swift toolchain
+        run: swift --version
+
+      - name: Build Zalvik Voice (Release)
+        run: swift build -c release
+
+      - name: Validate Python backend & brand compliance
+        run: |
+          python3 -m py_compile backend/*.py scripts/benchmark_m5.py scripts/license_audit.py
+          python3 scripts/license_audit.py
+
+      - name: Assemble .app bundle & DMG
+        run: |
+          ./scripts/build_app.sh
+          ./scripts/package_dmg.sh
+          ls -lh dist/

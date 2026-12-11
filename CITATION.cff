@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Zalvik Voice in software, studio workflows, or academic research, please cite this software alongside upstream model papers."
+title: "Zalvik Voice"
+type: software
+authors:
+  - name: "Zalvik Voice Contributors"
+version: 1.0.0
+date-released: 2026-12-07
+license: AGPL-3.0-only
+url: "https://zalvik-voice.vercel.app"
+keywords:
+  - text-to-speech
+  - voice-cloning
+  - apple-silicon
+  - mlx
+  - local-first
+  - speech-recognition
+  - open-source

@@ -1,0 +1,27 @@
+app-id: com.zalvik.voice
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: zalvik-voice
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=home
+modules:
+  - name: zalvik-voice
+    buildsystem: simple
+    build-commands:
+      - install -d /app/opt/zalvik-voice/backend /app/opt/zalvik-voice/scripts /app/bin /app/share/applications /app/share/icons/hicolor/scalable/apps
+      - cp -r backend/*.py /app/opt/zalvik-voice/backend/
+      - cp scripts/desktop_companion.py /app/opt/zalvik-voice/scripts/
+      - cp platforms/linux/zalvik-voice.desktop /app/share/applications/com.zalvik.voice.desktop
+      - cp assets/branding/linux/hicolor/scalable/apps/zalvik-voice.svg /app/share/icons/hicolor/scalable/apps/com.zalvik.voice.svg
+      - printf '#!/usr/bin/env bash\nexec python3 /app/opt/zalvik-voice/scripts/desktop_companion.py "$@"\n' > /app/bin/zalvik-voice
+      - chmod +x /app/bin/zalvik-voice
+    sources:
+      - type: dir
+        path: ../..

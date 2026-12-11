@@ -1,0 +1,18 @@
+name: Performance or Memory Issue
+description: Report slow inference, excessive unified RAM / VRAM growth, or audio buffer stalls.
+title: "[Perf]: "
+labels: ["performance"]
+body:
+  - type: input
+    id: hardware
+    attributes:
+      label: Chip, GPU & Unified Memory / VRAM
+      placeholder: e.g., Apple M5 16 GB, Linux RTX 4070 12 GB
+    validations:
+      required: true
+  - type: textarea
+    id: benchmark
+    attributes:
+      label: Measured Output (scripts/benchmark_m5.py or timing logs)
+    validations:
+      required: true

@@ -1,0 +1,44 @@
+name: Security & License Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify GNU AGPL-3.0, NOTICE & branding hygiene
+        run: python3 scripts/license_audit.py
+
+      - name: Scan source tree for accidental credentials or secrets
+        run: |
+          if git grep -nE "rzp_live|rzp_test|AIza[0-9A-Za-z_-]{35}|SUPABASE_SERVICE_ROLE|BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|ghp_[0-9A-Za-z]{36}|vercel_[0-9A-Za-z]" -- ':!.env.example' ':!SECURITY.md'; then
+            echo "ERROR: Potential credential detected!"
+            exit 1
+          fi
+          echo "Secret scan clean."
+
+      - name: Audit Python backend syntax & untrusted pickle guard
+        run: |
+          python3 -m py_compile backend/*.py backend/tests/*.py packages/sdk/python/zalvik_voice/*.py scripts/*.py
+          python3 -c '
+          import sys
+          sys.path.insert(0, "backend")
+          from workflows import validate_workflow_recipe
+          try:
+              validate_workflow_recipe({"steps": [{"op": "shell"}]})
+              raise SystemExit("Expected PermissionError")
+          except PermissionError:
+              print("Workflow whitelist guard verified.")
+          '

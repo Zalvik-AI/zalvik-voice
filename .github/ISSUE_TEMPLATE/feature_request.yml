@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new local-first audio workflow, UI improvement, or API extension.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Creative or Developer Problem
+      description: What workflow is missing or difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Local-First Design
+      description: Describe how this should behave offline without requiring cloud accounts or telemetry.
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Ecosystem Alignment
+      options:
+        - label: Compatible with GNU AGPL-3.0 and open-weight model attribution
+        - label: Zero mandatory cloud dependencies or telemetry

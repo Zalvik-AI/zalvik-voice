@@ -1,0 +1,71 @@
+[
+  {
+    "id": "en-kitten-studio",
+    "title": "English Studio Narration",
+    "category": "English",
+    "model": "KittenTTS Mini 0.8 (Jasper)",
+    "runtime": "ONNX Runtime (CPU)",
+    "license": "Apache-2.0",
+    "audio_url": "/demos/en-kitten-studio.mp3",
+    "duration_s": 7.48,
+    "synthesis_s": 11.48,
+    "script": "Welcome to Zalvik Voice. Fast, private speech synthesis running locally on your computer with zero cloud uploads.",
+    "disclosure": "AI-synthesized locally by Zalvik Voice (KittenTTS Mini 0.8, Apache-2.0)."
+  },
+  {
+    "id": "en-omnivoice-design",
+    "title": "Expressive Voice Design",
+    "category": "English",
+    "model": "OmniVoice 0.6B (Voice Design)",
+    "runtime": "Apple MLX bfloat16",
+    "license": "Apache-2.0 code / CC-BY-NC weights",
+    "audio_url": "/demos/en-omnivoice-design.mp3",
+    "duration_s": 8.21,
+    "synthesis_s": 4.65,
+    "script": "<speak>Your voice belongs on your own machine.<break time=\"350ms\"/> Zalvik Voice gives creators unlimited local generation, stems, and dubbing.</speak>",
+    "resolved_script": "Your voice belongs on your own machine. [pause 350ms] Zalvik Voice gives creators unlimited local generation, stems, and dubbing.",
+    "disclosure": "AI-synthesized locally by Zalvik Voice (OmniVoice 0.6B Voice Design)."
+  },
+  {
+    "id": "hi-devanagari-natural",
+    "title": "Hindi Devanagari Narration",
+    "category": "Hindi",
+    "model": "OmniVoice 0.6B (Voice Design)",
+    "runtime": "Apple MLX bfloat16",
+    "license": "Apache-2.0 code / CC-BY-NC weights",
+    "audio_url": "/demos/hi-devanagari-natural.mp3",
+    "duration_s": 8.2,
+    "synthesis_s": 3.61,
+    "script": "\u0928\u092e\u0938\u094d\u0924\u0947! \u091c\u093c\u093e\u0932\u094d\u0935\u093f\u0915 \u0935\u0949\u0907\u0938 \u0906\u092a\u0915\u0947 \u092e\u0948\u0915 \u0914\u0930 \u0932\u094b\u0915\u0932 \u0938\u0930\u094d\u0935\u0930 \u092a\u0930 \u092a\u0942\u0930\u0940 \u0924\u0930\u0939 \u0911\u092b\u093c\u0932\u093e\u0907\u0928 \u091a\u0932\u0924\u093e \u0939\u0948\u0964 \u0906\u092a\u0915\u0940 \u0906\u0935\u093e\u091c\u093c, \u0906\u092a\u0915\u093e \u0928\u093f\u092f\u0902\u0924\u094d\u0930\u0923\u0964",
+    "resolved_script": "\u0928\u092e\u0938\u094d\u0924\u0947! \u091c\u093c\u093e\u0932\u094d\u0935\u093f\u0915 \u0935\u0949\u0907\u0938 \u0906\u092a\u0915\u0947 \u092e\u0948\u0915 \u0914\u0930 \u0932\u094b\u0915\u0932 \u0938\u0930\u094d\u0935\u0930 \u092a\u0930 \u092a\u0942\u0930\u0940 \u0924\u0930\u0939 \u0911\u092b\u093c\u0932\u093e\u0907\u0928 \u091a\u0932\u0924\u093e \u0939\u0948. \u0906\u092a\u0915\u0940 \u0906\u0935\u093e\u091c\u093c, \u0906\u092a\u0915\u093e \u0928\u093f\u092f\u0902\u0924\u094d\u0930\u0923.",
+    "disclosure": "AI-synthesized locally by Zalvik Voice (OmniVoice 0.6B Voice Design)."
+  },
+  {
+    "id": "hinglish-codeswitch",
+    "title": "Hinglish Code-Switched Creator",
+    "category": "Hinglish",
+    "model": "OmniVoice 0.6B (Voice Design)",
+    "runtime": "Apple MLX bfloat16",
+    "license": "Apache-2.0 code / CC-BY-NC weights",
+    "audio_url": "/demos/hinglish-codeswitch.mp3",
+    "duration_s": 7.04,
+    "synthesis_s": 2.92,
+    "script": "Namaste creators! \u091c\u093c\u093e\u0932\u094d\u0935\u093f\u0915 \u0935\u0949\u0907\u0938 \u092e\u0947\u0902 \u0905\u092c English \u0914\u0930 \u0939\u093f\u0902\u0926\u0940 \u0926\u094b\u0928\u094b\u0902 \u090f\u0915 \u0938\u093e\u0925 \u092c\u093f\u0932\u094d\u0915\u0941\u0932 natural sound \u0915\u0930\u0924\u0947 \u0939\u0948\u0902\u0964",
+    "resolved_script": "Namaste creators! \u091c\u093c\u093e\u0932\u094d\u0935\u093f\u0915 \u0935\u0949\u0907\u0938 \u092e\u0947\u0902 \u0905\u092c English \u0914\u0930 \u0939\u093f\u0902\u0926\u0940 \u0926\u094b\u0928\u094b\u0902 \u090f\u0915 \u0938\u093e\u0925 \u092c\u093f\u0932\u094d\u0915\u0941\u0932 natural sound \u0915\u0930\u0924\u0947 \u0939\u0948\u0902.",
+    "disclosure": "AI-synthesized locally by Zalvik Voice (OmniVoice 0.6B Voice Design)."
+  },
+  {
+    "id": "ssml-prosody-showcase",
+    "title": "SSML Break & Acronym Normalization",
+    "category": "Expressive",
+    "model": "OmniVoice 0.6B (Voice Design)",
+    "runtime": "Apple MLX bfloat16",
+    "license": "Apache-2.0 code / CC-BY-NC weights",
+    "audio_url": "/demos/ssml-prosody-showcase.mp3",
+    "duration_s": 5.9,
+    "synthesis_s": 3.47,
+    "script": "<speak>Local AI workloads use <say-as interpret-as=\"spell-out\">GPU</say-as> acceleration.<break time=\"400ms\"/> Status code <say-as interpret-as=\"digits\">200</say-as> ready offline.</speak>",
+    "resolved_script": "Local A I workloads use G P U acceleration. [pause 400ms] Status code two zero zero ready offline.",
+    "disclosure": "AI-synthesized locally by Zalvik Voice (OmniVoice 0.6B Voice Design)."
+  }
+]

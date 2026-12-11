@@ -1,0 +1,39 @@
+name: Bug Report
+description: Report a reproducible crash, UI glitch, audio defect, or backend error in Zalvik Voice.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - macOS Apple Silicon (SwiftUI .app / DMG)
+        - iOS / iPadOS Companion
+        - Python Backend / REST HTTP Server
+        - Web PWA Workstation
+        - Windows / Linux / Android / Docker
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of expected vs actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open Workspace -> ...
+        2. Select model ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Hardware, OS & Logs
+      description: Attach /v1/diagnostics output or relevant lines from backend.log (redact tokens/paths if needed).

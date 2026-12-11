@@ -1,0 +1,35 @@
+services:
+  zalvik-voice:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.cpu
+    container_name: zalvik-voice-server
+    ports:
+      - "8765:8765"
+    environment:
+      - ZALVIK_DATA_DIR=/data/zalvik
+      - HF_HOME=/data/hf
+    volumes:
+      - zalvik_data:/data/zalvik
+      - zalvik_models:/data/hf
+    restart: unless-stopped
+
+  zalvik-remote-worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.cpu
+    container_name: zalvik-voice-worker
+    command: ["python3", "/app/backend/worker_node.py", "--host", "0.0.0.0", "--port", "8770", "--token", "${ZALVIK_WORKER_TOKEN:-changeme-token}"]
+    ports:
+      - "8770:8770"
+    environment:
+      - ZALVIK_DATA_DIR=/data/zalvik
+      - HF_HOME=/data/hf
+    volumes:
+      - zalvik_data:/data/zalvik
+      - zalvik_models:/data/hf
+    restart: unless-stopped
+
+volumes:
+  zalvik_data:
+  zalvik_models:

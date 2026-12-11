@@ -1,0 +1,37 @@
+# macOS / Xcode / Swift
+.build/
+dist/
+release/
+*.dmg
+*.app
+*.ipa
+DerivedData/
+*.xcuserdata/
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+*.log
+
+# Android / Kotlin
+platforms/android/.gradle/
+platforms/android/build/
+platforms/android/app/build/
+platforms/android/*.iml
+
+# Web (Next.js / Vercel)
+web/.next/
+web/node_modules/
+web/out/
+web/.vercel/
+.env
+.env*.local
+
+# Test & local audit artifacts
+verify/out/*.wav
+verify/out/*.mp3
+audit/

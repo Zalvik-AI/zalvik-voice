@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zalvik-voice"
+version = "1.0.0"
+description = "Official zero-dependency Python SDK for Zalvik Voice local and LAN AI audio workstations (AGPL-3.0)"
+readme = "README.md"
+license = {text = "AGPL-3.0-only"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+zalvik-voice-cli = "zalvik_voice.cli:main"

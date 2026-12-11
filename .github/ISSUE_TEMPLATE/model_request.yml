@@ -1,0 +1,26 @@
+name: Model or Adapter Request
+description: Request integration of an open-weight TTS, ASR, translation, or stem separation model into AdapterRegistry.
+title: "[Model]: "
+labels: ["models"]
+body:
+  - type: input
+    id: repo_id
+    attributes:
+      label: Hugging Face / Upstream Repository ID
+      placeholder: e.g., org/model-name
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Upstream Weight & Code License
+      placeholder: e.g., Apache-2.0, MIT, CC-BY-NC-4.0
+    validations:
+      required: true
+  - type: textarea
+    id: format
+    attributes:
+      label: Weight Serialization & Runtime Notes
+      description: Confirm whether safe serialization (.safetensors / .onnx) is published without trust_remote_code=True or raw .pkl pickles.
+    validations:
+      required: true
