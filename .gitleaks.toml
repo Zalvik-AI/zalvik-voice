@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated dependencies and build caches are excluded from source backups."
+paths = ['''(^|/)(node_modules|\.next|\.git|dist|target|__pycache__)/''']

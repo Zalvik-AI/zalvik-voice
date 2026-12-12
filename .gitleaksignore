@@ -1,0 +1,2 @@
+# Documentation uses the literal YOUR_TOKEN placeholder, not a credential.
+web/src/components/DocsDirectoryClient.tsx:curl-auth-header:48
