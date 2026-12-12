@@ -120,17 +120,24 @@ def write_wav(path: str, audio: np.ndarray, sample_rate: int = 24000) -> float:
     return round(len(arr) / float(sample_rate), 3)
 
 
-def _decode_audio_24k_mono(source_path: str) -> np.ndarray:
+def _decode_audio_24k_mono(
+    source_path: str,
+    start_s: Optional[float] = None,
+    end_s: Optional[float] = None,
+) -> np.ndarray:
     ffmpeg = discover_ffmpeg()
     if ffmpeg:
-        proc = subprocess.run(
-            [
-                ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
-                "-i", source_path,
-                "-ac", "1", "-ar", "24000", "-f", "f32le", "pipe:1",
-            ],
-            capture_output=True,
-        )
+        cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
+        if start_s is not None and start_s > 0:
+            cmd.extend(["-ss", f"{start_s:.3f}"])
+        if end_s is not None and end_s > 0:
+            dur = max(0.2, end_s - (start_s or 0.0))
+            cmd.extend(["-t", f"{dur:.3f}"])
+        cmd.extend([
+            "-i", source_path,
+            "-ac", "1", "-ar", "24000", "-f", "f32le", "pipe:1",
+        ])
+        proc = subprocess.run(cmd, capture_output=True)
         if proc.returncode == 0 and proc.stdout:
             return np.frombuffer(proc.stdout, dtype=np.float32).copy()
 
@@ -139,6 +146,7 @@ def _decode_audio_24k_mono(source_path: str) -> np.ndarray:
         raw = wf.readframes(wf.getnframes())
         sw = wf.getsampwidth()
         ch = wf.getnchannels()
+        sr = wf.getframerate() or 24000
     if sw == 2:
         arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
     elif sw == 4:
@@ -147,6 +155,10 @@ def _decode_audio_24k_mono(source_path: str) -> np.ndarray:
         arr = np.frombuffer(raw, dtype=np.float32)
     if ch > 1:
         arr = arr.reshape(-1, ch).mean(axis=1)
+    if start_s is not None or end_s is not None:
+        s_idx = max(0, int((start_s or 0.0) * sr))
+        e_idx = int(end_s * sr) if end_s is not None else len(arr)
+        arr = arr[s_idx:e_idx]
     return arr
 
 
@@ -281,10 +293,14 @@ def inspect_audio_qc(wav_path: str) -> dict:
     }
 
 
-def analyze_audio_characteristics(audio_path: str) -> dict:
+def analyze_audio_characteristics(
+    audio_path: str,
+    start_s: Optional[float] = None,
+    end_s: Optional[float] = None,
+) -> dict:
     """Measure RMS, peak, pause ratio, and autocorrelation pitch F0 for Voice Profiler."""
     sr = 24000
-    audio = _decode_audio_24k_mono(audio_path)
+    audio = _decode_audio_24k_mono(audio_path, start_s=start_s, end_s=end_s)
     if len(audio) == 0:
         raise ValueError("Audio file contains no decodable samples.")
 
@@ -654,10 +670,14 @@ def mix_timeline_tracks(clips: list[dict], out_wav_path: str, master_audio: bool
     }
 
 
-def score_reference_quality(audio_path: str) -> dict:
+def score_reference_quality(
+    audio_path: str,
+    start_s: Optional[float] = None,
+    end_s: Optional[float] = None,
+) -> dict:
     """Compute objective quality score (0-100) and actionable feedback for a cloning reference clip."""
     sr = 24000
-    arr = _decode_audio_24k_mono(audio_path)
+    arr = _decode_audio_24k_mono(audio_path, start_s=start_s, end_s=end_s)
     if len(arr) < sr // 4:
         return {
             "quality_score": 0,

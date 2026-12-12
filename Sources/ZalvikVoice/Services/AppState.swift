@@ -153,8 +153,20 @@ final class AppState: ObservableObject {
         guidanceScale = settings.defaultGuidance
 
         if let pData = try? Data(contentsOf: profilesURL),
-           let loadedProfiles = try? JSONDecoder().decode([VoiceProfile].self, from: pData) {
+           var loadedProfiles = try? JSONDecoder().decode([VoiceProfile].self, from: pData) {
+            var cleanedLegacy = false
+            for idx in loadedProfiles.indices {
+                if loadedProfiles[idx].refText.contains("VoiceStudio demo voice") {
+                    loadedProfiles[idx].refText = loadedProfiles[idx].refText.replacingOccurrences(of: "VoiceStudio demo voice", with: "Zalvik Voice demo voice")
+                    cleanedLegacy = true
+                }
+                if loadedProfiles[idx].notes.contains("VoiceStudio") {
+                    loadedProfiles[idx].notes = loadedProfiles[idx].notes.replacingOccurrences(of: "VoiceStudio", with: "Zalvik Voice")
+                    cleanedLegacy = true
+                }
+            }
             profiles = loadedProfiles
+            if cleanedLegacy { persistProfiles() }
         }
         if let hData = try? Data(contentsOf: historyURL),
            let loadedHistory = try? JSONDecoder().decode([GenerationHistoryItem].self, from: hData) {
@@ -458,6 +470,7 @@ final class AppState: ObservableObject {
         startS: Double?,
         endS: Double?,
         autoTrimLong: Bool,
+        language: String? = nil,
         modelOverride: String? = nil
     ) async throws -> TranscriptionResult {
         isTranscribing = true
@@ -470,6 +483,9 @@ final class AppState: ObservableObject {
             "model_id": modelOverride ?? settings.selectedAsrModelId,
             "auto_trim_long": autoTrimLong,
         ]
+        if let lang = language?.trimmingCharacters(in: .whitespacesAndNewlines), !lang.isEmpty {
+            params["language"] = lang
+        }
         if let startS { params["start_s"] = startS }
         if let endS { params["end_s"] = endS }
 
@@ -617,6 +633,15 @@ final class AppState: ObservableObject {
         var effectiveStart = clipStartS
         var effectiveEnd = clipEndS
 
+        if let s = effectiveStart, let e = effectiveEnd {
+            guard e > s + 0.4 else {
+                throw WorkerClientError.remoteError("Trim End must be at least 0.5s after Start.")
+            }
+            guard (e - s) <= 20.0 else {
+                throw WorkerClientError.remoteError("Trimmed clip exceeds 20s cloning limit (\(String(format: "%.1fs", e - s))). Narrow Start/End to 3–15s.")
+            }
+        }
+
         let needsAutoTrim = (effectiveStart == nil && effectiveEnd == nil && sourceDurationSeconds > 18.0)
         if effectiveText.isEmpty || needsAutoTrim {
             guard hasReadyAsr else {
@@ -630,12 +655,14 @@ final class AppState: ObservableObject {
                 audioPath: sourceAudioPath,
                 startS: effectiveStart,
                 endS: effectiveEnd,
-                autoTrimLong: needsAutoTrim
+                autoTrimLong: needsAutoTrim,
+                language: language
             )
-            if effectiveText.isEmpty || asrRes.autoTrimmed {
-                effectiveText = asrRes.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            let asrClean = asrRes.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !asrClean.isEmpty && (effectiveText.isEmpty || asrRes.autoTrimmed) {
+                effectiveText = asrClean
             }
-            if asrRes.autoTrimmed {
+            if asrRes.autoTrimmed && !asrClean.isEmpty {
                 effectiveStart = asrRes.clipStartS
                 effectiveEnd = asrRes.clipEndS
             }

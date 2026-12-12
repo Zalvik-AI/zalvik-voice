@@ -21,7 +21,7 @@ BACKEND_DIR = Path(__file__).resolve().parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from asr_engine import transcribe_reference
+from asr_engine import resolve_asr_candidates, transcribe_reference
 from audio_fx import (
     analyze_audio_characteristics,
     apply_studio_fx,
@@ -406,7 +406,11 @@ class WorkerServer:
                 adapters = AdapterRegistry().list_catalog()
                 self.send({"type": "result", "id": req_id, "data": {"adapters": adapters}})
             elif op == "score_reference":
-                rep = score_reference_quality(str(params["audio_path"]))
+                rep = score_reference_quality(
+                    str(params["audio_path"]),
+                    start_s=params.get("start_s"),
+                    end_s=params.get("end_s"),
+                )
                 self.send({"type": "result", "id": req_id, "data": rep})
             elif op == "import_document":
                 chapters = extract_chapters_from_document(str(params["path"]), int(params.get("max_chars", 3500)))
@@ -447,35 +451,57 @@ class WorkerServer:
             self.logger.exception("Model download failed")
             self.send({"type": "error", "id": req_id, "message": f"{type(exc).__name__}: {exc}"})
 
-    def _run_transcribe_sync(self, params: dict[str, Any]) -> dict:
-        model_id = params.get("model_id", "sherpa-parakeet-v3")
-        if self.low_memory_mode and model_id == "faster-whisper-large-v3" and self.engine.is_loaded:
+    def _run_faster_whisper_subprocess(self, model_id: str, params: dict[str, Any], allow_fallback: bool = True) -> dict:
+        if self.low_memory_mode and self.engine.is_loaded:
             self.engine.unload()
             self.send({"type": "event", "event": "status", "data": self._status_payload()})
 
-        if model_id == "faster-whisper-large-v3":
-            cmd = [sys.executable, str(BACKEND_DIR / "asr_engine.py"), "--audio", params["audio_path"], "--model", model_id]
-            if params.get("language"):
-                cmd.extend(["--language", str(params["language"])])
-            if params.get("start_s") is not None:
-                cmd.extend(["--start", str(params["start_s"])])
-            if params.get("end_s") is not None:
-                cmd.extend(["--end", str(params["end_s"])])
-            if params.get("auto_trim_long", True):
-                cmd.append("--auto-trim")
-            proc = subprocess.run(cmd, capture_output=True, text=True)
-            if proc.returncode != 0:
-                raise RuntimeError(proc.stderr.strip() or "ASR subprocess failed")
-            return json.loads(proc.stdout.strip().splitlines()[-1])
+        cmd = [sys.executable, "-B", str(BACKEND_DIR / "asr_engine.py"), "--audio", params["audio_path"], "--model", model_id]
+        if params.get("language"):
+            cmd.extend(["--language", str(params["language"])])
+        if params.get("start_s") is not None:
+            cmd.extend(["--start", str(params["start_s"])])
+        if params.get("end_s") is not None:
+            cmd.extend(["--end", str(params["end_s"])])
+        if params.get("auto_trim_long", True):
+            cmd.append("--auto-trim")
+        if not allow_fallback:
+            cmd.append("--no-fallback")
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise RuntimeError(proc.stderr.strip() or "ASR subprocess failed")
+        return json.loads(proc.stdout.strip().splitlines()[-1])
 
-        return transcribe_reference(
-            audio_path=params["audio_path"],
-            model_id=model_id,
-            language=params.get("language"),
-            start_s=params.get("start_s"),
-            end_s=params.get("end_s"),
-            auto_trim_long=bool(params.get("auto_trim_long", True)),
-        )
+    def _run_transcribe_sync(self, params: dict[str, Any]) -> dict:
+        requested_id = params.get("model_id", "sherpa-parakeet-v3")
+        language = params.get("language")
+        candidates = resolve_asr_candidates(requested_id, language=language)
+        last_res: Optional[dict] = None
+
+        for cand in candidates:
+            if cand.engine == "faster-whisper":
+                res = self._run_faster_whisper_subprocess(cand.id, params, allow_fallback=False)
+            else:
+                res = transcribe_reference(
+                    audio_path=params["audio_path"],
+                    model_id=cand.id,
+                    language=language,
+                    start_s=params.get("start_s"),
+                    end_s=params.get("end_s"),
+                    auto_trim_long=bool(params.get("auto_trim_long", True)),
+                    allow_fallback=False,
+                )
+            last_res = res
+            if str(res.get("text") or "").strip():
+                return res
+            self.logger.warning(
+                "ASR candidate %s returned empty speech (lang=%s); trying next installed ASR model",
+                cand.id,
+                language,
+            )
+
+        assert last_res is not None
+        return last_res
 
     def _run_transcribe(self, req_id: str, params: dict[str, Any]) -> None:
         try:
@@ -768,13 +794,18 @@ class WorkerServer:
     def _run_analyze_voice(self, req_id: str, params: dict[str, Any]) -> None:
         try:
             source_path = params["source_path"]
-            metrics = analyze_audio_characteristics(source_path)
+            start_s = params.get("start_s")
+            end_s = params.get("end_s")
+            metrics = analyze_audio_characteristics(source_path, start_s=start_s, end_s=end_s)
             if params.get("transcribe", True):
                 try:
                     asr = self._run_transcribe_sync({
                         "audio_path": source_path,
                         "model_id": params.get("asr_model_id", "sherpa-parakeet-v3"),
-                        "auto_trim_long": True,
+                        "language": params.get("language"),
+                        "start_s": start_s,
+                        "end_s": end_s,
+                        "auto_trim_long": start_s is None and end_s is None,
                     })
                     metrics["transcript"] = asr.get("text", "")
                     metrics["language"] = asr.get("language", "")

@@ -14,10 +14,10 @@ This document records verified, factual messaging for the Zalvik Voice v1.0.0 pu
   - Parakeet TDT v3 (`Sherpa-ONNX INT8`): `1.25x` realtime transcription
   - `FFmpeg afftdn` noise removal (`0.349s`) & SciPy STFT vocal stem separation (`1.293s`)
 - **Verified macOS `arm64` DMG SHA-256**:
-  `a044ff0ce2580e01860e8aecfcde9ff71860df53424abec0d2ec1d2d17bac2ee`
+  `894a32564dd6895222bbd3b32c532e5da3b83b71a1f4613b03f56b1afacad9b2`
 
 ## Honest Scope Notice for Public Notes
 
 Always clarify alongside release notes:
-- Verified directly on macOS `arm64` host: macOS SwiftUI app/DMG, Python backend + REST API + SDKs/CLI (12/12 unit/e2e tests), TypeScript SDK typecheck, iOS Simulator build, and Next.js PWA website.
+- Verified directly on macOS `arm64` host: macOS SwiftUI app/DMG, Python backend + REST API + SDKs/CLI (13/13 unit/e2e tests), TypeScript SDK typecheck, iOS Simulator build, and Next.js PWA website.
 - Authored with CI definitions awaiting target runners for release binaries: Windows EXE/Inno Setup, Linux AppImage/DEB/Flatpak, Android Compose APK, and CPU/CUDA/ROCm Docker images.

@@ -300,15 +300,24 @@ extension AppState {
 
     // MARK: - Voice Profiler (Acoustic Analysis)
 
-    func analyzeVoiceFile(path: String, includeTranscript: Bool = true) async throws -> VoiceAnalysisReport {
-        let dict = try await worker.call(
-            op: "analyze_voice",
-            params: [
-                "source_path": path,
-                "transcribe": includeTranscript && hasReadyAsr,
-                "asr_model_id": settings.selectedAsrModelId,
-            ]
-        )
+    func analyzeVoiceFile(
+        path: String,
+        includeTranscript: Bool = true,
+        language: String? = nil,
+        startS: Double? = nil,
+        endS: Double? = nil
+    ) async throws -> VoiceAnalysisReport {
+        var params: [String: Any] = [
+            "source_path": path,
+            "transcribe": includeTranscript && hasReadyAsr,
+            "asr_model_id": settings.selectedAsrModelId,
+        ]
+        if let lang = language?.trimmingCharacters(in: .whitespacesAndNewlines), !lang.isEmpty {
+            params["language"] = lang
+        }
+        if let startS { params["start_s"] = startS }
+        if let endS { params["end_s"] = endS }
+        let dict = try await worker.call(op: "analyze_voice", params: params)
         guard let rep = WorkerClient.decode(VoiceAnalysisReport.self, from: dict) else {
             throw WorkerClientError.remoteError("Invalid acoustic analysis payload.")
         }

@@ -490,15 +490,39 @@ struct VoicesView: View {
         }
     }
 
+    private func parsedTrimRange() throws -> (Double?, Double?) {
+        guard useTrimRange else { return (nil, nil) }
+        guard let startVal = Double(clipStartText.trimmingCharacters(in: .whitespaces)),
+              let endVal = Double(clipEndText.trimmingCharacters(in: .whitespaces)),
+              startVal >= 0,
+              endVal > startVal + 0.4 else {
+            throw WorkerClientError.remoteError("Enter valid Start and End times (at least 0.5s apart).")
+        }
+        return (startVal, endVal)
+    }
+
     private func runAnalyzeVoice() {
         guard !selectedAudioPath.isEmpty else { return }
-        isAnalyzing = true
         localError = nil
+        let range = try? parsedTrimRange()
+        if useTrimRange && range == nil {
+            localError = "Enter valid Start and End times (at least 0.5s apart)."
+            return
+        }
+        isAnalyzing = true
         Task {
             do {
-                let rep = try await app.analyzeVoiceFile(path: selectedAudioPath, includeTranscript: refText.isEmpty)
+                let rep = try await app.analyzeVoiceFile(
+                    path: selectedAudioPath,
+                    includeTranscript: refText.isEmpty,
+                    language: language,
+                    startS: range?.0,
+                    endS: range?.1
+                )
                 analysisReport = rep
-                if let t = rep.transcript, !t.isEmpty, refText.isEmpty { refText = t }
+                if let t = rep.transcript?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty, refText.isEmpty {
+                    refText = t
+                }
                 isAnalyzing = false
             } catch {
                 localError = error.localizedDescription
@@ -559,9 +583,17 @@ struct VoicesView: View {
     private func runScoreReference() {
         guard !selectedAudioPath.isEmpty else { return }
         localError = nil
+        let range = try? parsedTrimRange()
+        if useTrimRange && range == nil {
+            localError = "Enter valid Start and End times (at least 0.5s apart)."
+            return
+        }
         Task { @MainActor in
             do {
-                let res = try await app.worker.call(op: "score_reference", params: ["audio_path": selectedAudioPath])
+                var params: [String: Any] = ["audio_path": selectedAudioPath]
+                if let s = range?.0 { params["start_s"] = s }
+                if let e = range?.1 { params["end_s"] = e }
+                let res = try await app.worker.call(op: "score_reference", params: params)
                 let score = (res["quality_score"] as? Int) ?? Int((res["quality_score"] as? Double) ?? 0)
                 let grade = (res["grade"] as? String) ?? "Usable"
                 let snr = (res["estimated_snr_db"] as? Double) ?? 0
@@ -583,17 +615,34 @@ struct VoicesView: View {
     private func runAutoTranscribe() {
         guard !selectedAudioPath.isEmpty else { return }
         localError = nil; localSuccess = nil
-        let startVal = useTrimRange ? Double(clipStartText) : nil
-        let endVal = useTrimRange ? Double(clipEndText) : nil
+        let startVal: Double?
+        let endVal: Double?
+        do {
+            (startVal, endVal) = try parsedTrimRange()
+        } catch {
+            localError = error.localizedDescription
+            return
+        }
         Task {
             do {
-                let res = try await app.transcribeReferenceAudio(audioPath: selectedAudioPath, startS: startVal, endS: endVal, autoTrimLong: !useTrimRange)
-                refText = res.text
+                let res = try await app.transcribeReferenceAudio(
+                    audioPath: selectedAudioPath,
+                    startS: startVal,
+                    endS: endVal,
+                    autoTrimLong: !useTrimRange,
+                    language: language
+                )
+                let clean = res.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard !clean.isEmpty else {
+                    localError = "Auto-transcription returned empty speech. Try a different Start/End range or enter the transcript manually."
+                    return
+                }
+                refText = clean
                 if res.autoTrimmed {
                     useTrimRange = true
                     clipStartText = String(format: "%.2f", res.clipStartS)
                     clipEndText = String(format: "%.2f", res.clipEndS)
-                    localSuccess = "Transcribed cleanest \(String(format: "%.1fs", res.clipEndS - res.clipStartS)) passage in \(String(format: "%.2fs", res.elapsedS))."
+                    localSuccess = "Transcribed cleanest \(String(format: "%.1fs", res.clipEndS - res.clipStartS)) passage in \(String(format: "%.2fs", res.elapsedS)) using \(res.modelName)."
                 } else {
                     localSuccess = "Transcribed in \(String(format: "%.2fs", res.elapsedS)) using \(res.modelName)."
                 }
@@ -603,8 +652,14 @@ struct VoicesView: View {
 
     private func saveProfile() {
         localError = nil; localSuccess = nil
-        let startVal = useTrimRange ? Double(clipStartText) : nil
-        let endVal = useTrimRange ? Double(clipEndText) : nil
+        let startVal: Double?
+        let endVal: Double?
+        do {
+            (startVal, endVal) = try parsedTrimRange()
+        } catch {
+            localError = error.localizedDescription
+            return
+        }
         Task {
             do {
                 let prof = try await app.createVoiceProfile(

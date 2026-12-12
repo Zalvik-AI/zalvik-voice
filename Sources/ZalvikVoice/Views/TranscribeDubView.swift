@@ -367,7 +367,7 @@ struct TranscribeDubView: View {
         errorMsg = nil; statusMsg = nil
         Task {
             do {
-                let res = try await app.transcribeReferenceAudio(audioPath: mediaPath, startS: nil, endS: nil, autoTrimLong: false)
+                let res = try await app.transcribeReferenceAudio(audioPath: mediaPath, startS: nil, endS: nil, autoTrimLong: false, language: srcLang)
                 transcriptText = res.text
                 segments = res.segments ?? []
                 srtText = res.srt ?? ""

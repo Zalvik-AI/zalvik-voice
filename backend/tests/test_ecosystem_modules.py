@@ -275,6 +275,50 @@ class TestEcosystemModules(unittest.TestCase):
                 else:
                     os.environ["ZALVIK_RATE_LIMIT_RPM"] = old_rpm
 
+    def test_asr_language_routing_and_trim_qc(self) -> None:
+        from asr_engine import is_parakeet_compatible_language, resolve_asr_candidates
+        from audio_fx import analyze_audio_characteristics
+        from model_discovery import DiscoveredModel
+
+        fake_models = {
+            "sherpa-parakeet-v3": DiscoveredModel(
+                id="sherpa-parakeet-v3", repo_id="r1", name="Parakeet", role="asr", engine="sherpa-onnx",
+                snapshot_path="/tmp", extra_path=None, size_mb=1.0, expected_size_mb=1.0, ready=True,
+                commercial_ok=True, license="MIT", notes="",
+            ),
+            "sherpa-whisper-tiny": DiscoveredModel(
+                id="sherpa-whisper-tiny", repo_id="r2", name="WhisperTiny", role="asr", engine="sherpa-onnx",
+                snapshot_path="/tmp", extra_path=None, size_mb=1.0, expected_size_mb=1.0, ready=True,
+                commercial_ok=True, license="MIT", notes="",
+            ),
+            "faster-whisper-large-v3": DiscoveredModel(
+                id="faster-whisper-large-v3", repo_id="r3", name="WhisperLarge", role="asr", engine="faster-whisper",
+                snapshot_path="/tmp", extra_path=None, size_mb=1.0, expected_size_mb=1.0, ready=True,
+                commercial_ok=True, license="MIT", notes="",
+            ),
+        }
+        self.assertTrue(is_parakeet_compatible_language("English"))
+        self.assertFalse(is_parakeet_compatible_language("Hinglish"))
+        self.assertFalse(is_parakeet_compatible_language("Hindi"))
+
+        en_cands = [m.id for m in resolve_asr_candidates("sherpa-parakeet-v3", "English", models=fake_models)]
+        self.assertEqual(en_cands[0], "sherpa-parakeet-v3")
+        self.assertIn("faster-whisper-large-v3", en_cands)
+
+        hi_cands = [m.id for m in resolve_asr_candidates("sherpa-parakeet-v3", "Hinglish", models=fake_models)]
+        self.assertEqual(hi_cands[0], "faster-whisper-large-v3")
+        self.assertEqual(hi_cands[-1], "sherpa-parakeet-v3")
+
+        with tempfile.TemporaryDirectory() as td:
+            wav_long = Path(td) / "long.wav"
+            _write_test_wav(wav_long, duration_s=10.0)
+            rep_trim = score_reference_quality(str(wav_long), start_s=2.0, end_s=7.0)
+            self.assertGreaterEqual(rep_trim["duration_s"], 4.8)
+            self.assertLessEqual(rep_trim["duration_s"], 5.2)
+            ana_trim = analyze_audio_characteristics(str(wav_long), start_s=2.0, end_s=7.0)
+            self.assertGreaterEqual(ana_trim["duration_s"], 4.8)
+            self.assertLessEqual(ana_trim["duration_s"], 5.2)
+
 
 if __name__ == "__main__":
     unittest.main()
