@@ -14,7 +14,7 @@ This document records verified, factual messaging for the Zalvik Voice v1.0.0 pu
   - Parakeet TDT v3 (`Sherpa-ONNX INT8`): `1.25x` realtime transcription
   - `FFmpeg afftdn` noise removal (`0.349s`) & SciPy STFT vocal stem separation (`1.293s`)
 - **Verified macOS `arm64` DMG SHA-256**:
-  `2069944f04e0fecd57cce6e3b27e2f81e7d21d412671819b76e17c8ca1a230e5`
+  `a044ff0ce2580e01860e8aecfcde9ff71860df53424abec0d2ec1d2d17bac2ee`
 
 ## Honest Scope Notice for Public Notes
 

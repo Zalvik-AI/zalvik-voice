@@ -13,12 +13,25 @@ ROOT = Path(__file__).resolve().parents[1]
 BRAND = ROOT / "assets" / "branding"
 MAKE_ICON_SWIFT = ROOT / "scripts" / "make_icon.swift"
 
+NANO_BANANA_DIR = BRAND / "nano-banana"
+NB_APPICON = NANO_BANANA_DIR / "zalvik_zv_appicon_1797080265783.jpg"
+NB_SYMBOL = NANO_BANANA_DIR / "zalvik_zv_symbol_1797080333137.jpg"
+NB_BANNER = NANO_BANANA_DIR / "zalvik_zv_banner_1797080313096.jpg"
+
+# Cleanly traced geometric polygons matching the Nano Banana 3 interlocking ZV + Speech Beam + Acoustic Arcs design
+ZV_PATH = "M117,129 L281,129 L322,195 L316,253 L310,228 L300,209 L290,195 L266,174 L176,287 L245,288 L279,342 L379,169 L440,169 L317,382 L271,382 L243,338 L72,338 L198,180 L81,180 Z"
+BEAM_PATH = "M241,234 L249,241 L254,250 L256,258 L255,271 L212,271 Z"
+ARC_INNER_PATH = "M253,218 L260,222 L266,229 L272,238 L276,251 L276,273 L267,292 L263,286 L269,270 L269,254 L262,236 L250,223 Z"
+ARC_OUTER_PATH = "M266,203 L270,205 L278,213 L287,226 L293,240 L296,255 L296,268 L293,283 L287,298 L279,310 L274,303 L281,294 L287,280 L289,269 L289,255 L285,239 L281,229 L272,217 L262,208 Z"
+
 COLORS = {
     "dark": {
         "bg": "#0B1120",
         "bg2": "#111827",
         "surface": "#162033",
         "elevated": "#1E293B",
+        "mark": "#F1F5F9",
+        "beam": "#84CC16",
         "accent": "#2DD4BF",
         "accent2": "#60A5FA",
         "text": "#F1F5F9",
@@ -30,6 +43,8 @@ COLORS = {
         "bg2": "#E2E8F0",
         "surface": "#FFFFFF",
         "elevated": "#F1F5F9",
+        "mark": "#0F172A",
+        "beam": "#65A30D",
         "accent": "#0F766E",
         "accent2": "#2563EB",
         "text": "#0F172A",
@@ -41,6 +56,8 @@ COLORS = {
         "bg2": "#0B1120",
         "surface": "#0B1120",
         "elevated": "#111827",
+        "mark": "#FFFFFF",
+        "beam": "#CBD5E1",
         "accent": "#FFFFFF",
         "accent2": "#CBD5E1",
         "text": "#FFFFFF",
@@ -56,13 +73,12 @@ def mark_svg(variant: str = "dark", transparent_tile: bool = False) -> str:
         f'<rect x="32" y="32" width="448" height="448" rx="102" fill="{c["bg"]}" stroke="{c["border"]}" stroke-width="6"/>'
         f'<rect x="50" y="50" width="412" height="412" rx="84" fill="{c["surface"]}"/>'
     )
-    cut_fill = "none"
-    cut_stroke = c["surface"] if not transparent_tile else c["bg"]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   {tile}
-  <path d="M136 146H376L144 366H376" stroke="{c['accent']}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="{cut_stroke}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" fill="{cut_fill}"/>
-  <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="{c['accent2']}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="{ZV_PATH}" fill="{c['mark']}"/>
+  <path d="{BEAM_PATH}" fill="{c['beam']}"/>
+  <path d="{ARC_INNER_PATH}" fill="{c['accent']}"/>
+  <path d="{ARC_OUTER_PATH}" fill="{c['accent']}"/>
 </svg>
 """
 
@@ -74,9 +90,10 @@ def horizontal_logo_svg(variant: str = "dark") -> str:
   <g transform="translate(36, 26) scale(0.328)">
     <rect x="32" y="32" width="448" height="448" rx="102" fill="{c['bg']}" stroke="{c['border']}" stroke-width="6"/>
     <rect x="50" y="50" width="412" height="412" rx="84" fill="{c['surface']}"/>
-    <path d="M136 146H376L144 366H376" stroke="{c['accent']}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="{c['surface']}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="{c['accent2']}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="{ZV_PATH}" fill="{c['mark']}"/>
+    <path d="{BEAM_PATH}" fill="{c['beam']}"/>
+    <path d="{ARC_INNER_PATH}" fill="{c['accent']}"/>
+    <path d="{ARC_OUTER_PATH}" fill="{c['accent']}"/>
   </g>
   <text x="232" y="106" fill="{c['text']}" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.5">Zalvik Voice</text>
   <text x="234" y="152" fill="{c['muted']}" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="25" font-weight="500">Local-First AI Audio &amp; Voice Workstation · AGPL-3.0</text>
@@ -90,13 +107,14 @@ def github_banner_svg() -> str:
   <rect width="1280" height="360" fill="{c['bg']}"/>
   <rect x="24" y="24" width="1232" height="312" rx="22" fill="{c['surface']}" stroke="{c['border']}" stroke-width="2"/>
   <path d="M740 245H855L878 168L906 278L934 128L964 256L994 192L1022 232H1186" stroke="{c['elevated']}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M740 245H855L878 168L906 278L934 128L964 256L994 192L1022 232H1186" stroke="{c['accent2']}" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M740 245H855L878 168L906 278L934 128L964 256L994 192L1022 232H1186" stroke="{c['accent']}" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <g transform="translate(88, 76) scale(0.41)">
     <rect x="32" y="32" width="448" height="448" rx="102" fill="{c['bg']}" stroke="{c['border']}" stroke-width="6"/>
     <rect x="50" y="50" width="412" height="412" rx="84" fill="{c['elevated']}"/>
-    <path d="M136 146H376L144 366H376" stroke="{c['accent']}" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="{c['elevated']}" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="{c['accent2']}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="{ZV_PATH}" fill="{c['mark']}"/>
+    <path d="{BEAM_PATH}" fill="{c['beam']}"/>
+    <path d="{ARC_INNER_PATH}" fill="{c['accent']}"/>
+    <path d="{ARC_OUTER_PATH}" fill="{c['accent']}"/>
   </g>
   <text x="342" y="160" fill="{c['text']}" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.8">Zalvik Voice</text>
   <text x="344" y="212" fill="{c['muted']}" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="500">Private local AI speech synthesis, voice cloning, ASR &amp; dubbing</text>
@@ -109,23 +127,23 @@ def github_banner_svg() -> str:
 
 
 def android_adaptive_fg_xml() -> str:
-    return """<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    return f"""<vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="512"
     android:viewportHeight="512">
     <path
-        android:pathData="M148,158 L364,158 L154,354 L364,354"
-        android:strokeWidth="38"
-        android:strokeColor="#2DD4BF"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:fillColor="#F1F5F9"
+        android:pathData="{ZV_PATH}" />
     <path
-        android:pathData="M110,256 L168,256 L198,204 L238,312 L278,188 L318,292 L352,238 L374,256 L402,256"
-        android:strokeWidth="22"
-        android:strokeColor="#60A5FA"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
+        android:fillColor="#84CC16"
+        android:pathData="{BEAM_PATH}" />
+    <path
+        android:fillColor="#2DD4BF"
+        android:pathData="{ARC_INNER_PATH}" />
+    <path
+        android:fillColor="#2DD4BF"
+        android:pathData="{ARC_OUTER_PATH}" />
 </vector>
 """
 
@@ -185,33 +203,113 @@ def render_horizontal_logo_png(mark_png: Path, out_path: Path, variant: str = "d
     img.save(out_path)
 
 
+def _squircle_mask(box_size: int, radius: int) -> Image.Image:
+    # Supersample 4x for razor-smooth anti-aliased squircle mask
+    hi = box_size * 4
+    mask = Image.new("L", (hi, hi), 0)
+    d = ImageDraw.Draw(mask)
+    d.rounded_rectangle([0, 0, hi - 1, hi - 1], radius=radius * 4, fill=255)
+    return mask.resize((box_size, box_size), Image.Resampling.LANCZOS)
+
+
+def render_nano_banana_masters(dark_out: Path, light_out: Path, mono_out: Path) -> None:
+    if not (NB_APPICON.exists() and NB_SYMBOL.exists()):
+        render_mark_png("dark", dark_out, 1024)
+        render_mark_png("light", light_out, 1024)
+        render_mark_png("mono", mono_out, 1024)
+        return
+
+    import numpy as np
+
+    # 1. Dark squircle master from Nano Banana app icon (inner badge bbox 170..853)
+    raw_dark = Image.open(NB_APPICON).convert("RGBA")
+    tile = raw_dark.crop((170, 170, 853, 853)).resize((920, 920), Image.Resampling.LANCZOS)
+    mask = _squircle_mask(920, 206)
+    canvas_dark = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+    tile.putalpha(mask)
+    canvas_dark.paste(tile, (52, 52), tile)
+    dark_out.parent.mkdir(parents=True, exist_ok=True)
+    canvas_dark.save(dark_out)
+
+    # 2. Light squircle master from Nano Banana light ZV symbol (pure white -> transparent cutout on clean card)
+    raw_light = Image.open(NB_SYMBOL).convert("RGBA")
+    arr = np.asarray(raw_light).copy()
+    # Soft alpha matte removing near-white studio canvas cleanly
+    whiteness = np.minimum(np.minimum(arr[:, :, 0], arr[:, :, 1]), arr[:, :, 2])
+    alpha = np.clip((250.0 - whiteness) * (255.0 / 28.0), 0, 255).astype(np.uint8)
+    arr[:, :, 3] = alpha
+    sym_rgba = Image.fromarray(arr, mode="RGBA").crop((238, 340, 786, 734))
+    # Save standalone transparent cutout for banners/splash
+    cutout_path = light_out.parent / "zalvik-symbol-light-transparent.png"
+    sym_rgba.save(cutout_path)
+
+    card_size = 920
+    light_card = Image.new("RGBA", (card_size, card_size), (255, 255, 255, 255))
+    d_l = ImageDraw.Draw(light_card)
+    d_l.rounded_rectangle([2, 2, card_size - 3, card_size - 3], radius=206, fill=(255, 255, 255, 255), outline=(203, 213, 225, 255), width=6)
+    target_w = 680
+    target_h = int(sym_rgba.height * (target_w / sym_rgba.width))
+    sym_resized = sym_rgba.resize((target_w, target_h), Image.Resampling.LANCZOS)
+    light_card.paste(sym_resized, ((card_size - target_w) // 2, (card_size - target_h) // 2), sym_resized)
+    light_card.putalpha(_squircle_mask(card_size, 206))
+    canvas_light = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+    canvas_light.paste(light_card, (52, 52), light_card)
+    canvas_light.save(light_out)
+
+    # 3. Monochrome dark squircle with pure white ZV + silver wave
+    mono_arr = np.asarray(sym_resized).copy()
+    is_accent = (mono_arr[:, :, 1] > 140) & (mono_arr[:, :, 0] < 190)
+    mono_arr[:, :, 0] = np.where(is_accent, 203, 255)
+    mono_arr[:, :, 1] = np.where(is_accent, 213, 255)
+    mono_arr[:, :, 2] = np.where(is_accent, 225, 255)
+    mono_sym = Image.fromarray(mono_arr, mode="RGBA")
+    mono_card = Image.new("RGBA", (card_size, card_size), (11, 17, 32, 255))
+    Draw_m = ImageDraw.Draw(mono_card)
+    Draw_m.rounded_rectangle([2, 2, card_size - 3, card_size - 3], radius=206, fill=(11, 17, 32, 255), outline=(255, 255, 255, 110), width=6)
+    mono_card.paste(mono_sym, ((card_size - target_w) // 2, (card_size - target_h) // 2), mono_sym)
+    mono_card.putalpha(_squircle_mask(card_size, 206))
+    canvas_mono = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
+    canvas_mono.paste(mono_card, (52, 52), mono_card)
+    canvas_mono.save(mono_out)
+
+
 def render_social_banners(mark_dark: Path, mark_light: Path) -> None:
     c = COLORS["dark"]
-    # GitHub Banner 1280x360
-    gh = Image.new("RGB", (1280, 360), _hex_rgb(c["bg"]))
-    draw = ImageDraw.Draw(gh)
-    draw.rounded_rectangle([24, 24, 1256, 336], radius=22, fill=_hex_rgb(c["surface"]), outline=_hex_rgb(c["border"]), width=2)
-    mark = Image.open(mark_dark).convert("RGBA").resize((210, 210), Image.Resampling.LANCZOS)
-    gh.paste(mark, (84, 75), mark)
-    draw.text((334, 102), "Zalvik Voice", fill=_hex_rgb(c["text"]), font=_load_font(72, bold=True))
-    draw.text((336, 192), "Private local AI speech, voice cloning, ASR & dubbing", fill=_hex_rgb(c["muted"]), font=_load_font(30, bold=False))
-    draw.rounded_rectangle([336, 246, 520, 286], radius=18, fill=_hex_rgb(c["elevated"]), outline=_hex_rgb(c["accent"]), width=2)
-    draw.text((362, 255), "AGPL-3.0 OSS", fill=_hex_rgb(c["accent"]), font=_load_font(20, bold=True))
-    draw.rounded_rectangle([538, 246, 780, 286], radius=18, fill=_hex_rgb(c["elevated"]), outline=_hex_rgb(c["border"]), width=2)
-    draw.text((562, 255), "macOS · iOS · Web · Linux", fill=_hex_rgb(c["accent2"]), font=_load_font(20, bold=False))
-    gh.save(BRAND / "social" / "github-banner-1280x360.png")
+    if NB_BANNER.exists():
+        raw_ban = Image.open(NB_BANNER).convert("RGB")
+        # Tight crop around Nano Banana artwork (289..1054, 168..666) -> scale cleanly onto #0B111F canvases
+        art = raw_ban.crop((240, 140, 1104, 686))
+        bg_rgb = (11, 17, 31)
 
-    # Social OpenGraph 1280x640
-    og = Image.new("RGB", (1280, 640), _hex_rgb(c["bg"]))
-    d2 = ImageDraw.Draw(og)
-    d2.rounded_rectangle([40, 40, 1240, 600], radius=28, fill=_hex_rgb(c["surface"]), outline=_hex_rgb(c["border"]), width=2)
-    mark_og = Image.open(mark_dark).convert("RGBA").resize((240, 240), Image.Resampling.LANCZOS)
-    og.paste(mark_og, (110, 150), mark_og)
-    d2.text((400, 178), "Zalvik Voice", fill=_hex_rgb(c["text"]), font=_load_font(86, bold=True))
-    d2.text((404, 290), "Open-Source Local AI Audio Workstation", fill=_hex_rgb(c["accent"]), font=_load_font(36, bold=True))
-    d2.text((404, 354), "Text-to-Speech · Voice Cloning · Dubbing · Stem Separation", fill=_hex_rgb(c["muted"]), font=_load_font(26, bold=False))
-    d2.text((404, 424), "Offline privacy on Apple Silicon, NVIDIA CUDA, ROCm, & CPU", fill=_hex_rgb(c["text"]), font=_load_font(24, bold=False))
-    og.save(BRAND / "social" / "social-preview-1280x640.png")
+        # Primary GitHub README Banner (1280x540 — referenced directly in README.md as github-banner.png)
+        gh_full = Image.new("RGB", (1280, 540), bg_rgb)
+        scale_h = 500
+        scale_w = int(art.width * (scale_h / art.height))
+        art_full = art.resize((scale_w, scale_h), Image.Resampling.LANCZOS)
+        gh_full.paste(art_full, ((1280 - scale_w) // 2, (540 - scale_h) // 2))
+        gh_full.save(BRAND / "social" / "github-banner.png")
+
+        # Compact 1280x360 banner
+        gh_compact = Image.new("RGB", (1280, 360), bg_rgb)
+        c_h = 330
+        c_w = int(art.width * (c_h / art.height))
+        art_cmp = art.resize((c_w, c_h), Image.Resampling.LANCZOS)
+        gh_compact.paste(art_cmp, ((1280 - c_w) // 2, (360 - c_h) // 2))
+        gh_compact.save(BRAND / "social" / "github-banner-1280x360.png")
+
+        # Social OpenGraph 1280x640
+        og = Image.new("RGB", (1280, 640), bg_rgb)
+        og_h = 600
+        og_w = int(art.width * (og_h / art.height))
+        art_og = art.resize((og_w, og_h), Image.Resampling.LANCZOS)
+        og.paste(art_og, ((1280 - og_w) // 2, (640 - og_h) // 2))
+        og.save(BRAND / "social" / "social-preview-1280x640.png")
+    else:
+        # Vector fallback banner
+        gh = Image.new("RGB", (1280, 540), _hex_rgb(c["bg"]))
+        gh.save(BRAND / "social" / "github-banner.png")
+        gh.resize((1280, 360)).save(BRAND / "social" / "github-banner-1280x360.png")
+        gh.resize((1280, 640)).save(BRAND / "social" / "social-preview-1280x640.png")
 
     # Splash Screens (Dark + Light)
     for var, m_img, fname in [("dark", mark_dark, "splash-dark-1280x720.png"), ("light", mark_light, "splash-light-1280x720.png")]:
@@ -257,10 +355,11 @@ def render_social_banners(mark_dark: Path, mark_light: Path) -> None:
 
 
 def build_all() -> None:
-    if BRAND.exists():
-        shutil.rmtree(BRAND)
     for sub in ("svg", "png", "macos", "windows", "linux", "android", "ios", "web", "installer", "splash", "social"):
-        (BRAND / sub).mkdir(parents=True, exist_ok=True)
+        sub_dir = BRAND / sub
+        if sub_dir.exists():
+            shutil.rmtree(sub_dir)
+        sub_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Master & variant SVGs
     (BRAND / "svg" / "zalvik-master.svg").write_text(mark_svg("dark"))
@@ -270,13 +369,11 @@ def build_all() -> None:
     (BRAND / "svg" / "logo-horizontal-light.svg").write_text(horizontal_logo_svg("light"))
     (BRAND / "social" / "github-banner.svg").write_text(github_banner_svg())
 
-    # 2. High-res master PNGs via CoreGraphics Swift renderer
+    # 2. High-res master PNGs from Nano Banana 3 assets (or Swift vector fallback)
     dark_1024 = BRAND / "png" / "zalvik-mark-dark-1024.png"
     light_1024 = BRAND / "png" / "zalvik-mark-light-1024.png"
     mono_1024 = BRAND / "png" / "zalvik-mark-mono-1024.png"
-    render_mark_png("dark", dark_1024, 1024)
-    render_mark_png("light", light_1024, 1024)
-    render_mark_png("mono", mono_1024, 1024)
+    render_nano_banana_masters(dark_1024, light_1024, mono_1024)
 
     master_dark = Image.open(dark_1024).convert("RGBA")
     master_light = Image.open(light_1024).convert("RGBA")
@@ -326,16 +423,21 @@ def build_all() -> None:
     master_dark.resize((512, 512), Image.Resampling.LANCZOS).save(BRAND / "android" / "play-store-512.png")
 
     # 7. iOS 1024 opaque App Store Connect icon + Xcode AppIcon.appiconset
-    appiconset = BRAND / "ios" / "AppIcon.appiconset"
-    appiconset.mkdir(parents=True, exist_ok=True)
-    ios_rgb = Image.new("RGB", (1024, 1024), _hex_rgb(COLORS["dark"]["bg"]))
-    ios_rgb.paste(master_dark, (0, 0), master_dark)
+    ios_rgb = Image.new("RGB", (1024, 1024), (11, 17, 31))
+    ios_src = Image.open(NB_APPICON).convert("RGB").crop((170, 170, 853, 853)).resize((900, 900), Image.Resampling.LANCZOS) if NB_APPICON.exists() else master_dark.convert("RGB")
+    ios_rgb.paste(ios_src, ((1024 - ios_src.width) // 2, (1024 - ios_src.height) // 2))
+    ios_targets = [
+        BRAND / "ios" / "AppIcon.appiconset",
+        ROOT / "platforms" / "ios" / "ZalvikVoiceiOS" / "ZalvikVoiceiOS" / "Assets.xcassets" / "AppIcon.appiconset",
+    ]
     ios_rgb.save(BRAND / "ios" / "AppIcon-1024.png")
-    ios_rgb.save(appiconset / "AppIcon-1024.png")
-    (appiconset / "Contents.json").write_text(json.dumps({
-        "images": [{"filename": "AppIcon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}],
-        "info": {"author": "xcode", "version": 1},
-    }, indent=2))
+    for appiconset in ios_targets:
+        appiconset.mkdir(parents=True, exist_ok=True)
+        ios_rgb.save(appiconset / "AppIcon-1024.png")
+        (appiconset / "Contents.json").write_text(json.dumps({
+            "images": [{"filename": "AppIcon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}],
+            "info": {"author": "xcode", "version": 1},
+        }, indent=2))
 
     # 8. Web favicons & PWA icons
     shutil.copy2(BRAND / "svg" / "zalvik-master.svg", BRAND / "web" / "favicon.svg")

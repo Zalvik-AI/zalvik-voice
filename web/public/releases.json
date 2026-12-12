@@ -1,13 +1,13 @@
 {
   "version": "1.0.0",
   "build": 2,
-  "published_at": "2026-12-11T14:25:00Z",
+  "published_at": "2026-12-12T13:05:00Z",
   "min_macos": "14.0",
   "dmg_url": "https://github.com/Zalvik-AI/zalvik-voice/releases/download/v1.0.0/Zalvik-Voice-1.0.0-arm64.dmg",
-  "sha256": "2069944f04e0fecd57cce6e3b27e2f81e7d21d412671819b76e17c8ca1a230e5",
-  "size_bytes": 3141948,
+  "sha256": "a044ff0ce2580e01860e8aecfcde9ff71860df53424abec0d2ec1d2d17bac2ee",
+  "size_bytes": 5300721,
   "notes": [
-    "Original Zalvik Voice interface and Z-Waveform brand system across dark (#0B1120/#2DD4BF) and light (#F8FAFC/#0F766E) themes.",
+    "Original Zalvik Voice interface and Nano Banana 3 interlocking ZV acoustic emblem across dark (#0B1120) and light (#F8FAFC) themes.",
     "First-class Hinglish (Code-Switched EN+HI) support across macOS Studio, Calibration, Gallery, Web PWA, ASR, NLLB-200, and REST/CLI/SDKs.",
     "Full Apple Silicon MLX OmniVoice 0.6B cloning/voice design + Apache-2.0 KittenTTS Mini 0.8 CPU synthesis.",
     "6 unified workspaces: Home, Create, Audio & Video (dubbing/stems/denoise/QC), Library, Infrastructure (REST API & remote workers), and Settings.",

@@ -2,13 +2,14 @@
   <rect width="1280" height="360" fill="#0B1120"/>
   <rect x="24" y="24" width="1232" height="312" rx="22" fill="#162033" stroke="#334155" stroke-width="2"/>
   <path d="M740 245H855L878 168L906 278L934 128L964 256L994 192L1022 232H1186" stroke="#1E293B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M740 245H855L878 168L906 278L934 128L964 256L994 192L1022 232H1186" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M740 245H855L878 168L906 278L934 128L964 256L994 192L1022 232H1186" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <g transform="translate(88, 76) scale(0.41)">
     <rect x="32" y="32" width="448" height="448" rx="102" fill="#0B1120" stroke="#334155" stroke-width="6"/>
     <rect x="50" y="50" width="412" height="412" rx="84" fill="#1E293B"/>
-    <path d="M136 146H376L144 366H376" stroke="#2DD4BF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="#1E293B" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M92 256H158L194 194L236 322L280 176L322 298L356 236L382 256H420" stroke="#60A5FA" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M117,129 L281,129 L322,195 L316,253 L310,228 L300,209 L290,195 L266,174 L176,287 L245,288 L279,342 L379,169 L440,169 L317,382 L271,382 L243,338 L72,338 L198,180 L81,180 Z" fill="#F1F5F9"/>
+    <path d="M241,234 L249,241 L254,250 L256,258 L255,271 L212,271 Z" fill="#84CC16"/>
+    <path d="M253,218 L260,222 L266,229 L272,238 L276,251 L276,273 L267,292 L263,286 L269,270 L269,254 L262,236 L250,223 Z" fill="#2DD4BF"/>
+    <path d="M266,203 L270,205 L278,213 L287,226 L293,240 L296,255 L296,268 L293,283 L287,298 L279,310 L274,303 L281,294 L287,280 L289,269 L289,255 L285,239 L281,229 L272,217 L262,208 Z" fill="#2DD4BF"/>
   </g>
   <text x="342" y="160" fill="#F1F5F9" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.8">Zalvik Voice</text>
   <text x="344" y="212" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="500">Private local AI speech synthesis, voice cloning, ASR &amp; dubbing</text>

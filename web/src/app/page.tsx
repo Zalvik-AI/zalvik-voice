@@ -15,55 +15,73 @@ export default function HomePage() {
     <div className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:px-6 sm:py-14">
       {/* 1. Hero Section */}
       <section className="space-y-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className="rounded-full border px-3 py-1 font-mono text-xs font-semibold"
-            style={{ borderColor: "var(--accent)", backgroundColor: "var(--surface)", color: "var(--accent)" }}
-          >
-            v{RELEASE_INFO.version} · GNU AGPL-3.0
-          </span>
-          <span
-            className="rounded-full border px-3 py-1 font-mono text-xs"
-            style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)", color: "var(--muted)" }}
-          >
-            Apple M5 16 GB Verified · {o.speed_x_realtime}x Real-Time MLX
-          </span>
-        </div>
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className="rounded-full border px-3 py-1 font-mono text-xs font-semibold"
+                style={{ borderColor: "var(--accent)", backgroundColor: "var(--surface)", color: "var(--accent)" }}
+              >
+                v{RELEASE_INFO.version} · GNU AGPL-3.0
+              </span>
+              <span
+                className="rounded-full border px-3 py-1 font-mono text-xs"
+                style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)", color: "var(--muted)" }}
+              >
+                Apple M5 16 GB Verified · {o.speed_x_realtime}x Real-Time MLX
+              </span>
+            </div>
 
-        <h1 className="max-w-4xl text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl" style={{ color: "var(--text)" }}>
-          Your voice. Your device. <span style={{ color: "var(--accent)" }}>Your creative freedom.</span>
-        </h1>
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-5xl" style={{ color: "var(--text)" }}>
+              Your voice. Your device. <span style={{ color: "var(--accent)" }}>Your creative freedom.</span>
+            </h1>
 
-        <p className="max-w-2xl text-base leading-relaxed sm:text-lg" style={{ color: "var(--muted)" }}>
-          Zalvik Voice is a local-first AI audio workstation for speech synthesis, authorized voice cloning, multi-speaker
-          audiobooks, offline transcription, stem separation, and video dubbing — without cloud uploads, accounts, or paywalls.
-        </p>
+            <p className="max-w-2xl text-base leading-relaxed sm:text-lg" style={{ color: "var(--muted)" }}>
+              Zalvik Voice is a local-first AI audio workstation for speech synthesis, Hinglish &amp; multilingual speech,
+              authorized voice cloning, multi-speaker audiobooks, offline transcription, stem separation, and video dubbing
+              — without cloud uploads, accounts, or paywalls.
+            </p>
 
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href="/downloads"
-            className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
-            style={{ backgroundColor: "var(--accent)", color: "var(--accent-fg)" }}
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/downloads"
+                className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold"
+                style={{ backgroundColor: "var(--accent)", color: "var(--accent-fg)" }}
+              >
+                <FileText className="h-4 w-4" />
+                {PUBLIC_DOWNLOAD_ENABLED ? "macOS release & checksum" : "Check macOS release status"}
+              </Link>
+              <Link
+                href="/workstation"
+                className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold"
+                style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)", color: "var(--text)" }}
+              >
+                <Globe className="h-4 w-4" style={{ color: "var(--accent2)" }} />
+                Open Browser PWA
+              </Link>
+              <Link
+                href="/docs"
+                className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold"
+                style={{ borderColor: "var(--border)", backgroundColor: "var(--bg2)", color: "var(--muted)" }}
+              >
+                <Terminal className="h-4 w-4" />
+                API, SDKs &amp; Docs
+              </Link>
+            </div>
+          </div>
+
+          <div
+            className="overflow-hidden rounded-2xl border p-2 lg:col-span-5"
+            style={{ backgroundColor: "#0B111F", borderColor: "var(--border)" }}
           >
-            <FileText className="h-4 w-4" />
-            {PUBLIC_DOWNLOAD_ENABLED ? "macOS release & checksum" : "Check macOS release status"}
-          </Link>
-          <Link
-            href="/workstation"
-            className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold"
-            style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)", color: "var(--text)" }}
-          >
-            <Globe className="h-4 w-4" style={{ color: "var(--accent2)" }} />
-            Open Browser PWA
-          </Link>
-          <Link
-            href="/docs"
-            className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold"
-            style={{ borderColor: "var(--border)", backgroundColor: "var(--bg2)", color: "var(--muted)" }}
-          >
-            <Terminal className="h-4 w-4" />
-            API, SDKs &amp; Docs
-          </Link>
+            <img
+              src="/og-preview.png"
+              alt="Zalvik Voice ZV Emblem & Workstation Identity"
+              width={1280}
+              height={640}
+              className="h-auto w-full rounded-xl object-cover"
+            />
+          </div>
         </div>
 
         <div className="grid gap-3 pt-2 sm:grid-cols-4">

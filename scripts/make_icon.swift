@@ -93,45 +93,39 @@ ctx.setStrokeColor(borderColor)
 ctx.setLineWidth(6)
 ctx.strokePath()
 
-// Abstract Z stroke
-let zPath = CGMutablePath()
-zPath.move(to: CGPoint(x: 136, y: 146))
-zPath.addLine(to: CGPoint(x: 376, y: 146))
-zPath.addLine(to: CGPoint(x: 144, y: 366))
-zPath.addLine(to: CGPoint(x: 376, y: 366))
-ctx.addPath(zPath)
-ctx.setStrokeColor(zColor)
-ctx.setLineWidth(40)
-ctx.setLineCap(.round)
-ctx.setLineJoin(.round)
-ctx.strokePath()
+// Interlocking ZV monogram + speech beam + resonance arcs
+func fillPoly(_ pts: [(CGFloat, CGFloat)], color: CGColor) {
+    let p = CGMutablePath()
+    guard let first = pts.first else { return }
+    p.move(to: CGPoint(x: first.0, y: first.1))
+    for pt in pts.dropFirst() {
+        p.addLine(to: CGPoint(x: pt.0, y: pt.1))
+    }
+    p.closeSubpath()
+    ctx.addPath(p)
+    ctx.setFillColor(color)
+    ctx.fillPath()
+}
 
-// Horizontal audio waveform pulse slicing through the Z waist
-let wavePath = CGMutablePath()
-wavePath.move(to: CGPoint(x: 92, y: 256))
-wavePath.addLine(to: CGPoint(x: 158, y: 256))
-wavePath.addLine(to: CGPoint(x: 194, y: 194))
-wavePath.addLine(to: CGPoint(x: 236, y: 322))
-wavePath.addLine(to: CGPoint(x: 280, y: 176))
-wavePath.addLine(to: CGPoint(x: 322, y: 298))
-wavePath.addLine(to: CGPoint(x: 356, y: 236))
-wavePath.addLine(to: CGPoint(x: 382, y: 256))
-wavePath.addLine(to: CGPoint(x: 420, y: 256))
+let markColor = isMono ? cgColor(0xFFFFFF) : (isLight ? cgColor(0x0F172A) : cgColor(0xF1F5F9))
+let beamColor = isMono ? cgColor(0xCBD5E1) : (isLight ? cgColor(0x65A30D) : cgColor(0x84CC16))
 
-// Crisp dark/light cutout stroke under pulse so intersection stays unmistakable at 16px
-ctx.addPath(wavePath)
-ctx.setStrokeColor(tileColor)
-ctx.setLineWidth(38)
-ctx.setLineCap(.round)
-ctx.setLineJoin(.round)
-ctx.strokePath()
-
-ctx.addPath(wavePath)
-ctx.setStrokeColor(waveColor)
-ctx.setLineWidth(20)
-ctx.setLineCap(.round)
-ctx.setLineJoin(.round)
-ctx.strokePath()
+fillPoly([
+    (117, 129), (281, 129), (322, 195), (316, 253), (310, 228),
+    (300, 209), (290, 195), (266, 174), (176, 287), (245, 288),
+    (279, 342), (379, 169), (440, 169), (317, 382), (271, 382),
+    (243, 338), (72, 338), (198, 180), (81, 180),
+], color: markColor)
+fillPoly([(241, 234), (249, 241), (254, 250), (256, 258), (255, 271), (212, 271)], color: beamColor)
+fillPoly([
+    (253, 218), (260, 222), (266, 229), (272, 238), (276, 251), (276, 273),
+    (267, 292), (263, 286), (269, 270), (269, 254), (262, 236), (250, 223),
+], color: waveColor)
+fillPoly([
+    (266, 203), (270, 205), (278, 213), (287, 226), (293, 240), (296, 255),
+    (296, 268), (293, 283), (287, 298), (279, 310), (274, 303), (281, 294),
+    (287, 280), (289, 269), (289, 255), (285, 239), (281, 229), (272, 217), (262, 208),
+], color: waveColor)
 
 NSGraphicsContext.restoreGraphicsState()
 let pngData = rep.representation(using: .png, properties: [:])!

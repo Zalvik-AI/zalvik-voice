@@ -1,59 +1,75 @@
+import AppKit
 import SwiftUI
 
-/// Original Zalvik Voice geometric Z + audio pulse vector mark rendered natively in SwiftUI.
+/// Zalvik Voice Nano Banana 3 interlocking ZV + acoustic speech-beam mark rendered from bundled PNGs with crisp SwiftUI vector fallback.
 struct ZalvikBrandMarkView: View {
     @Environment(\.zalvikTheme) var theme
     var size: CGFloat = 32
 
+    private var bundledImage: NSImage? {
+        let name = theme.isDark ? "zalvik-mark-dark-512" : "zalvik-mark-light-512"
+        if let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "branding/png"),
+           let img = NSImage(contentsOf: url) {
+            return img
+        }
+        return nil
+    }
+
     var body: some View {
-        Canvas { ctx, canvasSize in
-            let w = canvasSize.width
-            let h = canvasSize.height
-            let scale = min(w, h) / 512.0
+        Group {
+            if let nsImg = bundledImage {
+                Image(nsImage: nsImg)
+                    .resizable()
+                    .interpolation(.high)
+                    .aspectRatio(contentMode: .fit)
+            } else {
+                Canvas { ctx, canvasSize in
+                    let w = canvasSize.width
+                    let h = canvasSize.height
+                    let scale = min(w, h) / 512.0
 
-            let pad = 32.0 * scale
-            let outerRect = CGRect(x: pad, y: pad, width: w - pad * 2, height: h - pad * 2)
-            let outerPath = Path(roundedRect: outerRect, cornerRadius: 102.0 * scale)
-            ctx.fill(outerPath, with: .color(theme.canvas))
+                    let pad = 32.0 * scale
+                    let outerRect = CGRect(x: pad, y: pad, width: w - pad * 2, height: h - pad * 2)
+                    let outerPath = Path(roundedRect: outerRect, cornerRadius: 102.0 * scale)
+                    ctx.fill(outerPath, with: .color(theme.isDark ? Color(hex: 0x0B111F) : theme.surface))
+                    ctx.stroke(outerPath, with: .color(theme.border), lineWidth: max(1.0, 6.0 * scale))
 
-            let innerPad = 50.0 * scale
-            let innerRect = CGRect(x: innerPad, y: innerPad, width: w - innerPad * 2, height: h - innerPad * 2)
-            let innerPath = Path(roundedRect: innerRect, cornerRadius: 84.0 * scale)
-            ctx.fill(innerPath, with: .color(theme.surfaceElevated))
-            ctx.stroke(outerPath, with: .color(theme.border), lineWidth: max(1.0, 6.0 * scale))
+                    func poly(_ pts: [(Double, Double)]) -> Path {
+                        var p = Path()
+                        guard let first = pts.first else { return p }
+                        p.move(to: CGPoint(x: first.0 * scale, y: first.1 * scale))
+                        for pt in pts.dropFirst() {
+                            p.addLine(to: CGPoint(x: pt.0 * scale, y: pt.1 * scale))
+                        }
+                        p.closeSubpath()
+                        return p
+                    }
 
-            var zPath = Path()
-            zPath.move(to: CGPoint(x: 136 * scale, y: 146 * scale))
-            zPath.addLine(to: CGPoint(x: 376 * scale, y: 146 * scale))
-            zPath.addLine(to: CGPoint(x: 144 * scale, y: 366 * scale))
-            zPath.addLine(to: CGPoint(x: 376 * scale, y: 366 * scale))
-            ctx.stroke(
-                zPath,
-                with: .color(theme.accent),
-                style: StrokeStyle(lineWidth: max(2.0, 40.0 * scale), lineCap: .round, lineJoin: .round)
-            )
+                    let zvPts: [(Double, Double)] = [
+                        (117, 129), (281, 129), (322, 195), (316, 253), (310, 228),
+                        (300, 209), (290, 195), (266, 174), (176, 287), (245, 288),
+                        (279, 342), (379, 169), (440, 169), (317, 382), (271, 382),
+                        (243, 338), (72, 338), (198, 180), (81, 180),
+                    ]
+                    let beamPts: [(Double, Double)] = [
+                        (241, 234), (249, 241), (254, 250), (256, 258), (255, 271), (212, 271),
+                    ]
+                    let arcInnerPts: [(Double, Double)] = [
+                        (253, 218), (260, 222), (266, 229), (272, 238), (276, 251), (276, 273),
+                        (267, 292), (263, 286), (269, 270), (269, 254), (262, 236), (250, 223),
+                    ]
+                    let arcOuterPts: [(Double, Double)] = [
+                        (266, 203), (270, 205), (278, 213), (287, 226), (293, 240), (296, 255),
+                        (296, 268), (293, 283), (287, 298), (279, 310), (274, 303), (281, 294),
+                        (287, 280), (289, 269), (289, 255), (285, 239), (281, 229), (272, 217), (262, 208),
+                    ]
 
-            var wavePath = Path()
-            wavePath.move(to: CGPoint(x: 92 * scale, y: 256 * scale))
-            wavePath.addLine(to: CGPoint(x: 158 * scale, y: 256 * scale))
-            wavePath.addLine(to: CGPoint(x: 194 * scale, y: 194 * scale))
-            wavePath.addLine(to: CGPoint(x: 236 * scale, y: 322 * scale))
-            wavePath.addLine(to: CGPoint(x: 280 * scale, y: 176 * scale))
-            wavePath.addLine(to: CGPoint(x: 322 * scale, y: 298 * scale))
-            wavePath.addLine(to: CGPoint(x: 356 * scale, y: 236 * scale))
-            wavePath.addLine(to: CGPoint(x: 382 * scale, y: 256 * scale))
-            wavePath.addLine(to: CGPoint(x: 420 * scale, y: 256 * scale))
-
-            ctx.stroke(
-                wavePath,
-                with: .color(theme.surfaceElevated),
-                style: StrokeStyle(lineWidth: max(2.5, 38.0 * scale), lineCap: .round, lineJoin: .round)
-            )
-            ctx.stroke(
-                wavePath,
-                with: .color(theme.accentSecondary),
-                style: StrokeStyle(lineWidth: max(1.5, 20.0 * scale), lineCap: .round, lineJoin: .round)
-            )
+                    ctx.fill(poly(zvPts), with: .color(theme.textPrimary))
+                    ctx.fill(poly(beamPts), with: .color(Color(hex: theme.isDark ? 0x84CC16 : 0x65A30D)))
+                    ctx.fill(poly(arcInnerPts), with: .color(theme.accent))
+                    ctx.fill(poly(arcOuterPts), with: .color(theme.accent))
+                }
+            }
         }
         .frame(width: size, height: size)
         .accessibilityLabel("Zalvik Voice emblem")

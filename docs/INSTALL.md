@@ -12,7 +12,7 @@ codesign --verify --deep --strict "dist/Zalvik Voice.app"
 ```
 
 Current locally built DMG SHA-256 (`1.0.0`):
-`2069944f04e0fecd57cce6e3b27e2f81e7d21d412671819b76e17c8ca1a230e5`
+`a044ff0ce2580e01860e8aecfcde9ff71860df53424abec0d2ec1d2d17bac2ee`
 
 ## 2. iOS & iPadOS Companion (Verified Simulator Build)
 
